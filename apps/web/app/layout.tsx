@@ -9,10 +9,9 @@ import {
   GITHUB_URL,
   LEGAL_NAME,
   LINKEDIN_URL,
+  ORGANIZATION_ID,
 } from "@/lib/company";
-import { DEFAULT_LOCALE, getMessages } from "@/lib/i18n";
-import { getServicePath } from "@/lib/locale-paths";
-import { getServicePage, serviceSlugs } from "@/lib/service-pages";
+import { getMessages } from "@/lib/i18n";
 import "./globals.css";
 
 const siteUrl = "https://catalystforge.web.id";
@@ -78,30 +77,12 @@ export const metadata: Metadata = {
 
 const telephone = "+6285121145387";
 
-// The services on the homepage, so an agent can list what CatalystForge
-// offers without crawling every service page.
-const serviceCatalogJsonLd = {
-  "@type": "OfferCatalog",
-  name: "Layanan CatalystForge",
-  itemListElement: serviceSlugs.map((slug) => {
-    const service = getServicePage(DEFAULT_LOCALE, slug);
-
-    return {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.shortName,
-        description: service.summary,
-        url: `${siteUrl}${getServicePath(DEFAULT_LOCALE, slug)}`,
-        areaServed: "Indonesia",
-      },
-    };
-  }),
-};
-
+// The homepages list the services as their own Service nodes, each pointing
+// its provider at this node's @id (see createServiceListJsonLd).
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bandung",
@@ -118,7 +99,6 @@ const organizationJsonLd = {
       availableLanguage: ["id", "en"],
     },
   ],
-  hasOfferCatalog: serviceCatalogJsonLd,
   description:
     "CatalystForge membangun company profile, CRM, HRIS, POS, AI support, dashboard, dan sistem operasional untuk bisnis Indonesia.",
   email: CONTACT_EMAIL,
