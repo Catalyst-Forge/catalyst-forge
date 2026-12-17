@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
+import { ORGANIZATION_ID } from "@/lib/company";
 import { getMessages, LOCALES } from "@/lib/i18n";
 import { getPortfolioPath, getServicePath } from "@/lib/locale-paths";
 import {
   createServiceJsonLd,
+  createServiceListJsonLd,
   createServicePageMetadata,
 } from "@/lib/service-page-metadata";
 import {
@@ -190,6 +192,25 @@ describe("service page metadata", () => {
       expect((faq as { mainEntity: unknown[] }).mainEntity).toHaveLength(
         page.faq.length,
       );
+    }
+  });
+
+  it("lists every service on the homepage as a top-level node", () => {
+    for (const locale of LOCALES) {
+      const list = createServiceListJsonLd(locale);
+
+      expect(list).toHaveLength(serviceSlugs.length);
+      serviceSlugs.forEach((slug, index) => {
+        const [service] = createServiceJsonLd(locale, slug);
+
+        // The same @id as the service page's node, so agents merge the two.
+        expect(list[index]).toMatchObject({
+          "@type": "Service",
+          "@id": (service as { "@id": string })["@id"],
+          provider: { "@id": ORGANIZATION_ID },
+          url: `${siteUrl}${getServicePath(locale, slug)}`,
+        });
+      });
     }
   });
 });

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { ORGANIZATION_ID } from "@/lib/company";
 import type { Locale } from "@/lib/i18n";
 import { getServicePath } from "@/lib/locale-paths";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { getServicePage, type ServiceSlug } from "@/lib/service-pages";
+import {
+  getServicePage,
+  serviceSlugs,
+  type ServiceSlug,
+} from "@/lib/service-pages";
 
 const siteUrl = "https://catalystforge.web.id";
 
@@ -41,6 +46,11 @@ const jsonLdLanguages: Record<Locale, string> = {
   en: "en",
 };
 
+/** JSON-LD @id of a service, shared by its own page and the homepage list. */
+function getServiceId(locale: Locale, slug: ServiceSlug) {
+  return `${siteUrl}${getServicePath(locale, slug)}#service`;
+}
+
 /** Service and FAQ structured data for one service page. */
 export function createServiceJsonLd(locale: Locale, slug: ServiceSlug) {
   const page = getServicePage(locale, slug);
@@ -50,12 +60,14 @@ export function createServiceJsonLd(locale: Locale, slug: ServiceSlug) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
+      "@id": getServiceId(locale, slug),
       areaServed: { "@type": "Country", name: "Indonesia" },
       description: page.metaDescription,
       inLanguage: jsonLdLanguages[locale],
       name: page.metaTitle,
       provider: {
         "@type": "Organization",
+        "@id": ORGANIZATION_ID,
         name: "CatalystForge",
         url: siteUrl,
       },
@@ -74,4 +86,26 @@ export function createServiceJsonLd(locale: Locale, slug: ServiceSlug) {
       url,
     },
   ];
+}
+
+/**
+ * One top-level Service node per service, for the homepage. Agents count the
+ * top-level types, so services nested inside the Organization go unseen.
+ */
+export function createServiceListJsonLd(locale: Locale) {
+  return serviceSlugs.map((slug) => {
+    const page = getServicePage(locale, slug);
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": getServiceId(locale, slug),
+      areaServed: { "@type": "Country", name: "Indonesia" },
+      description: page.summary,
+      inLanguage: jsonLdLanguages[locale],
+      name: page.shortName,
+      provider: { "@id": ORGANIZATION_ID },
+      url: `${siteUrl}${getServicePath(locale, slug)}`,
+    };
+  });
 }

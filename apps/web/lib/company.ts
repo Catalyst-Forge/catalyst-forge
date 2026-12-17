@@ -8,3 +8,7 @@ export const LEGAL_NAME = "CV Catalyst Forge Technology";
 
 // Forwarded to the team Gmail by ImprovMX; replies go out through Resend.
 export const CONTACT_EMAIL = "info@catalystforge.web.id";
+
+// JSON-LD @id of the Organization node in the root layout. Service nodes
+// point their provider at it so agents read them as one company.
+export const ORGANIZATION_ID = "https://catalystforge.web.id/#organization";

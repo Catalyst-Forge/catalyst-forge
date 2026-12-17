@@ -10,6 +10,7 @@ import { HowWeWork } from "@/components/how-we-work";
 import { Navbar } from "@/components/navbar";
 import { OfferPackages } from "@/components/offer-packages";
 import { Products } from "@/components/products";
+import { ServiceListJsonLd } from "@/components/service-list-json-ld";
 import { TrustBar } from "@/components/trust-bar";
 import { WhyChooseUs } from "@/components/why-choose-us";
 import {
@@ -83,6 +84,7 @@ function MarketingPage({ locale }: { locale: Locale }) {
       </main>
       <Footer messages={messages} locale={locale} />
       <FloatingWhatsapp messages={messages} />
+      <ServiceListJsonLd locale={locale} />
     </>
   );
 }
