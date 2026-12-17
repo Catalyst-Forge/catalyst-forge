@@ -39,6 +39,30 @@ The server listens on `PORT` (default 3000). Set `HOSTNAME=0.0.0.0`: the
 standalone server binds to `HOSTNAME`, which some hosts set to the machine's
 name.
 
+## Static Demo Apps
+
+`company`, `hris`, `crm` and `pos` have no server code, so they are exported as
+static HTML (`output: "export"`, `trailingSlash: true`) into `apps/<app>/out`.
+Their `postbuild` script (`scripts/prepare-static.mjs`) writes `out/.htaccess`
+with the same security headers the Next.js apps send (from
+`next-security-headers.cjs`), a 404 page, and long caching for
+`_next/static`. They run no Node.js process when hosted.
+
+On Hostinger, add each as its own website from Git, with these settings:
+
+| Setting          | Value                                          |
+| ---------------- | ---------------------------------------------- |
+| Framework preset | Other                                          |
+| Node version     | 22.x                                           |
+| Root directory   | `./`                                           |
+| Package manager  | npm                                            |
+| Build command    | `npx turbo run build --filter=hris`            |
+| Output directory | `apps/hris/out`                                |
+| Entry file       | empty, so the output is served as static files |
+
+Turn on the host's HTTPS redirect: the generated `.htaccess` leaves it out to
+avoid redirect loops behind the host's proxy.
+
 ## Hostinger Node.js App Settings
 
 For an app built by Hostinger from `main` (shown for `web`; swap the app name):
