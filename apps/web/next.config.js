@@ -1,5 +1,20 @@
 const path = require("path");
-const { headers } = require("../../next-security-headers.cjs");
+const { headers: securityHeaders } = require("../../next-security-headers.cjs");
+
+// RFC 8288 Link header on the homepages pointing AI agents at llms.txt, the
+// Markdown summary of the site, so they need not guess where it lives.
+const llmsTxtLink = {
+  key: "Link",
+  value: '</llms.txt>; rel="describedby"; type="text/markdown"',
+};
+
+async function headers() {
+  return [
+    ...(await securityHeaders()),
+    { source: "/", headers: [llmsTxtLink] },
+    { source: "/en", headers: [llmsTxtLink] },
+  ];
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
