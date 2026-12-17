@@ -69,19 +69,23 @@ avoid redirect loops behind the host's proxy.
 
 For an app built by Hostinger from `main` (shown for `web`; swap the app name):
 
-| Setting          | Value                                                                 |
-| ---------------- | --------------------------------------------------------------------- |
-| Framework preset | Other                                                                 |
-| Runtime          | Node.js                                                               |
-| Node version     | 22.x                                                                  |
-| Root directory   | `./` (the repository root, so workspaces install)                     |
-| Package manager  | npm                                                                   |
-| Build command    | `npm run build:web`                                                   |
-| Output directory | empty                                                                 |
-| Entry file       | `apps/web/.next/standalone/apps/web/server.js`                        |
-| Env              | `HOSTNAME=0.0.0.0`, `NODE_ENV=production`, and the app's values below |
+| Setting          | Value                                             |
+| ---------------- | ------------------------------------------------- |
+| Framework preset | Other                                             |
+| Runtime          | Node.js                                           |
+| Node version     | 22.x                                              |
+| Root directory   | `./` (the repository root, so workspaces install) |
+| Package manager  | npm                                               |
+| Build command    | `npm run build:web`                               |
+| Output directory | empty                                             |
+| Entry file       | `apps/web/.next/standalone/apps/web/server.js`    |
+| Env              | `HOSTNAME=0.0.0.0` and the app's values below     |
 
-The Business/Unlimited plan allows 5 Node.js apps in total, shared with every
+Do not set `NODE_ENV=production` here: Hostinger applies these values to the
+install step too, so npm skips devDependencies and the build fails with
+`turbo: command not found`. The standalone `server.js` sets `NODE_ENV` itself.
+
+The Business/Unlimited plan documents a cap of 5 Node.js apps, shared with every
 other site on the plan.
 
 ## Environment Variables

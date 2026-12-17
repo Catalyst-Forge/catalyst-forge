@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://ai-support.catalystforge.web.id";
+const siteUrl = "https://ai.catalystforge.web.id";
 const routes = ["", "/analytics", "/conversations", "/knowledge", "/settings"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
