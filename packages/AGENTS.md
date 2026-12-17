@@ -16,8 +16,8 @@ Shared package instructions for `packages/*`.
 ## Current Packages
 
 - `@repo/api`: shared API client, local query/mutation hooks, and endpoint
-  wrapper modules. `client.ts` reads `NEXT_PUBLIC_API_URL` and defaults to
-  `http://localhost:8001`.
+  wrapper modules. `client.ts` calls the app's own origin, or
+  `NEXT_PUBLIC_API_URL` when it is set.
 - `@repo/ui`: shared React components and `cn` utility. The export map exposes
   `./*` from `src/*.tsx` and `./lib/*` from `src/lib/*.ts`.
 - `@repo/config`: shared project/site constants. It currently contains
@@ -77,15 +77,15 @@ import { cn } from "@repo/ui/lib/utils";
 
 Add reusable API wrapper functions in `packages/api/src`.
 
-Current backend routes include:
+The API is served by each app's own route handlers. Routes that exist today:
 
-- `/api/employees`
-- `/api/sales`
-- `/api/dashboard/stats`
-- `/api/contact`
-- `/ai/chat`
-- `/ai/predict`
-- `/ai/recommend`
+- `POST /ai/chat` in `ai-support` (`sendAiChat`, `useAiChat`)
+- `POST /api/contact` and `GET /health` in `web` (called without `@repo/api`)
+
+The wrappers for `/api/employees`, `/api/sales`, `/api/dashboard/stats`,
+`/api/tasks`, `/api/transactions`, `/ai/predict` and `/ai/recommend` have no
+route behind them yet. Before using one, add the route handler to the app that
+calls it.
 
 Preferred endpoint module pattern:
 
@@ -112,7 +112,9 @@ Rules:
 - Export typed functions for each endpoint.
 - Keep raw `fetch` usage inside `packages/api` for shared calls.
 - Keep endpoint paths centralized in wrapper functions.
-- Make wrappers usable from Server Components and Client Components.
+- Wrappers call relative URLs, which only work in the browser. Server
+  Components should call the app's server-side function directly instead of
+  fetching their own origin.
 - Keep hooks lightweight; do not recreate a full external query library.
 - Replace `any` in existing hooks when touching the related flow.
 - Do not add external fetching libraries.

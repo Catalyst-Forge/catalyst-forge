@@ -1,156 +1,84 @@
-# VPS Deployment
+# Deployment
 
-This repo deploys the `apps/web` Next.js app and the `backend` FastAPI service
-to an Ubuntu VPS through GitHub Actions.
+Every app is a Next.js app, and each one serves its own API through route
+handlers, so a deployment is six Node.js apps and nothing else: no Python
+service, no database, no reverse proxy of our own. The target is Node.js web
+apps on Hostinger; the step-by-step setup there is added once the first app is
+live.
 
-## Required GitHub Secrets
+## Apps and Domains
 
-Add these in `Settings -> Secrets and variables -> Actions`.
+| Domain                            | App               | Port in dev |
+| --------------------------------- | ----------------- | ----------- |
+| `catalystforge.web.id` and `www.` | `apps/web`        | 3000        |
+| `hris.catalystforge.web.id`       | `apps/hris`       | 3001        |
+| `crm.catalystforge.web.id`        | `apps/crm`        | 3002        |
+| `pos.catalystforge.web.id`        | `apps/pos`        | 3003        |
+| `ai.catalystforge.web.id`         | `apps/ai-support` | 3004        |
+| `company.catalystforge.web.id`    | `apps/company`    | 3005        |
 
-```txt
-VPS_HOST=43.157.203.169
-VPS_USER=ubuntu
-VPS_SSH_KEY=<private key that can SSH to the VPS>
+## Building One App
 
-NEXT_PUBLIC_API_URL=https://catalystforge.web.id
-BACKEND_CORS_ORIGINS=https://catalystforge.web.id,https://company.catalystforge.web.id,https://hris.catalystforge.web.id,https://crm.catalystforge.web.id,https://pos.catalystforge.web.id,https://ai.catalystforge.web.id,https://ai-support.catalystforge.web.id
-
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxx
-CONTACT_FROM=CatalystForge <noreply@catalystforge.web.id>
-CONTACT_TO=catalystforgetechnology@gmail.com
-```
-
-Optional:
-
-```txt
-APP_DIR=/var/www/catalyst-forge
-WEB_PORT=3000
-HRIS_PORT=3001
-CRM_PORT=3002
-POS_PORT=3003
-AI_SUPPORT_PORT=3004
-COMPANY_PORT=3005
-BACKEND_PORT=8001
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=google-site-verification-token
-NGINX_SERVER_NAME="catalystforge.web.id www.catalystforge.web.id"
-```
-
-## App Subdomains
-
-The VPS pull deploy serves the main profile and product apps from one Nginx
-instance:
-
-```txt
-catalystforge.web.id             -> apps/web
-www.catalystforge.web.id         -> apps/web
-company.catalystforge.web.id     -> apps/company
-hris.catalystforge.web.id        -> apps/hris
-crm.catalystforge.web.id         -> apps/crm
-pos.catalystforge.web.id         -> apps/pos
-ai.catalystforge.web.id          -> apps/ai-support
-ai-support.catalystforge.web.id  -> apps/ai-support
-```
-
-Add `A` records for those subdomains pointing to the VPS IP, or add one
-wildcard record:
-
-```txt
-*.catalystforge.web.id  A  43.157.203.169
-```
-
-After DNS resolves, expand the Let's Encrypt certificate on the VPS:
+The apps share workspace packages (`@repo/ui`, `@repo/config`, `@repo/api`),
+so install from the repository root and build through Turbo:
 
 ```bash
-sudo certbot --nginx --expand \
-  -d catalystforge.web.id \
-  -d www.catalystforge.web.id \
-  -d company.catalystforge.web.id \
-  -d hris.catalystforge.web.id \
-  -d crm.catalystforge.web.id \
-  -d pos.catalystforge.web.id \
-  -d ai.catalystforge.web.id \
-  -d ai-support.catalystforge.web.id \
-  --redirect
+npm ci
+npx turbo run build --filter=web   # or hris, crm, pos, ai-support, company
 ```
+
+Each app is configured with `output: "standalone"`. To run a build:
+
+```bash
+cd apps/web
+node .next/standalone/apps/web/server.js
+```
+
+The standalone server does not copy static assets for you: copy
+`apps/<app>/.next/static` to `.next/standalone/apps/<app>/.next/static` and
+`apps/<app>/public` to `.next/standalone/apps/<app>/public` first. `npm run
+start` inside the app folder (`next start`) also works and needs no copying.
+
+## Environment Variables
+
+Server-only values are read when a request arrives, so they can be changed
+without a rebuild. `NEXT_PUBLIC_*` values are baked in at build time.
+
+`apps/web` (see `apps/web/.env.example`):
+
+| Name                                   | Needed for                                                            |
+| -------------------------------------- | --------------------------------------------------------------------- |
+| `RESEND_API_KEY`                       | Contact form email. Without it `/api/contact` answers 503.            |
+| `CONTACT_FROM`                         | Sender, on a domain verified in Resend.                               |
+| `CONTACT_TO`                           | Inbox for inquiries; defaults to `catalystforgetechnology@gmail.com`. |
+| `NEXT_PUBLIC_GA_ID`                    | Google Analytics, optional.                                           |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console, optional.                                             |
+
+`apps/ai-support` (see `apps/ai-support/.env.example`):
+
+| Name             | Needed for                                                      |
+| ---------------- | --------------------------------------------------------------- |
+| `GEMINI_API_KEY` | Real AI replies. Without it the chat gives canned demo replies. |
+| `GEMINI_MODEL`   | Optional; defaults to `gemini-2.5-flash`.                       |
+
+Leave `NEXT_PUBLIC_API_URL` unset: every app calls its own origin. Set it only
+to send an app's API calls to another server.
+
+## API Routes
+
+| Route               | App          | What it does                                                                              |
+| ------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `POST /api/contact` | `web`        | Validates the contact form and sends it through Resend; 5 requests per IP per 10 minutes. |
+| `GET /health`       | `web`        | `{"status":"ok"}`, for the uptime monitor.                                                |
+| `POST /ai/chat`     | `ai-support` | Gemini reply, or a canned reply when Gemini is not configured or fails.                   |
+
+The rate limit is kept in memory, so it is per server process and resets on a
+restart.
 
 ## Email Provider
 
-The contact form uses Resend from the FastAPI backend. Verify the sender domain
-in Resend first, then set `CONTACT_FROM` to an address on that verified domain.
-Keep `BACKEND_CORS_ORIGINS` aligned with every deployed frontend origin that
-calls the shared backend.
-
-## How It Works
-
-1. `CI` validates TypeScript, lint, production builds, and backend imports.
-2. The VPS pull-deploy flow builds all configured Next.js apps with standalone
-   output.
-3. The deploy script creates systemd services for each app plus
-   `catalyst-backend`.
-4. Nginx proxies each domain to its Next.js app and `/api` plus `/ai` to
-   FastAPI.
-
-Manual deploy is available from GitHub Actions through `workflow_dispatch`.
-
-## Semi-Automatic VPS Pull Deploy
-
-If GitHub Actions is unavailable, the VPS can poll GitHub directly and deploy
-new commits from `main`.
-
-Initial setup on the VPS:
-
-```bash
-APP_DIR=/var/www/catalyst-forge \
-REPO_URL=https://github.com/Catalyst-Forge/catalyst-forge.git \
-BRANCH=main \
-NEXT_PUBLIC_API_URL=https://catalystforge.web.id \
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX \
-NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=google-site-verification-token \
-BACKEND_CORS_ORIGINS=https://catalystforge.web.id,https://company.catalystforge.web.id,https://hris.catalystforge.web.id,https://crm.catalystforge.web.id,https://pos.catalystforge.web.id,https://ai.catalystforge.web.id,https://ai-support.catalystforge.web.id \
-CONTACT_FROM='CatalystForge <noreply@catalystforge.web.id>' \
-CONTACT_TO=catalystforgetechnology@gmail.com \
-NGINX_SERVER_NAME='catalystforge.web.id www.catalystforge.web.id' \
-bash scripts/setup-vps-pull-deploy.sh
-```
-
-Then edit the secret env file directly on the VPS:
-
-```bash
-nano /var/www/catalyst-forge/shared/backend.env
-```
-
-Set:
-
-```txt
-RESEND_API_KEY="re_xxxxxxxxxxxxxxxxx"
-```
-
-Start the first deploy:
-
-```bash
-sudo systemctl start catalyst-pull-deploy.service
-```
-
-Check deploy logs:
-
-```bash
-journalctl -u catalyst-pull-deploy.service -n 100 --no-pager
-```
-
-The timer checks for new commits every 2 minutes:
-
-```bash
-systemctl status catalyst-pull-deploy.timer
-```
-
-To force a redeploy:
-
-```bash
-sudo systemctl set-environment FORCE_DEPLOY=1
-sudo systemctl start catalyst-pull-deploy.service
-sudo systemctl unset-environment FORCE_DEPLOY
-```
+The contact form uses Resend. Verify the sender domain in Resend first, then
+set `CONTACT_FROM` to an address on that verified domain.
 
 ## Uptime Monitor
 
@@ -166,7 +94,8 @@ a single network blip does not alert:
 - `http://catalystforge.web.id/` answers `301` with a `Location` on
   `https://catalystforge.web.id/`.
 - `https://catalystforge.web.id/health` returns `200` and a body containing
-  `"status":"ok"`, which proves the FastAPI backend is up.
+  `"status":"ok"`, which proves the `web` server answers requests that are not
+  served from a cache.
 - The TLS certificate for `catalystforge.web.id` has more than 14 days left.
 - In a separate step, `https://{company,hris,crm,pos,ai}.catalystforge.web.id/`
   return `200`. Delete that step if demo downtime should not alert.
