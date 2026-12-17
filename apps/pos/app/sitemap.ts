@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Built once at build time: the app is exported as static HTML.
+export const dynamic = "force-static";
+
 const siteUrl = "https://pos.catalystforge.web.id";
 const routes = [
   "",
@@ -15,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     lastModified: new Date(),
     priority: path ? 0.7 : 1,
-    url: `${siteUrl}${path}`,
+    // Pages are exported as folders (trailingSlash), so URLs end in "/".
+    url: `${siteUrl}${path}/`,
   }));
 }
