@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3003", "build": "next build", "start": "next start",
+    "dev": "next dev --port 3003", "build": "next build",
+    "postbuild": "node ../../scripts/prepare-standalone.mjs", "start": "next start",
     "lint": "eslint --max-warnings 0", "check-types": "tsc --noEmit"
   },
   "dependencies": {
