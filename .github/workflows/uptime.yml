@@ -105,8 +105,8 @@ jobs:
             DETAIL="HTTP 301 to $REDIRECT"
           }
 
-          # The page checks pass even if the FastAPI backend is dead, so also
-          # look at what /health says.
+          # Pages can come from a cache, so also ask /health, which the web
+          # app's server answers on every request.
           health_once() { # URL
             http_once "$1" 200 || return 1
             if ! grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' "$BODY"; then
@@ -169,7 +169,7 @@ jobs:
           check_redirect "http://$HOST/"
           finish
 
-      - name: Check backend health
+      - name: Check health endpoint
         if: ${{ !cancelled() }}
         run: |
           source "$RUNNER_TEMP/uptime-lib.sh"

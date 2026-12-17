@@ -7,7 +7,8 @@ repository.
 
 This repository is a Turborepo monorepo for the Catalyst Forge product
 ecosystem. It contains public marketing sites, product demo apps, shared
-frontend packages, and a FastAPI backend.
+frontend packages. There is no separate backend: each app serves its own API
+through Next.js route handlers.
 
 ### Apps
 
@@ -29,12 +30,13 @@ All apps use Next.js App Router, TypeScript, Tailwind CSS, `lucide-react`, and
 workspace packages where needed. `web`, `company`, and `ai-support` also use
 `framer-motion`. Product/demo apps use `recharts` for charts.
 
-### Backend and Packages
+### API Routes and Packages
 
-- `backend`: FastAPI service, normally on port `8001`, with `/health`,
-  `/api/employees`, `/api/sales`, `/api/dashboard`, `/api/contact`, and `/ai/*`
-  routes. Contact email uses Resend. AI chat uses Gemini when `GEMINI_API_KEY`
-  is configured and falls back to mock responses.
+- API routes live in the app that uses them, as route handlers:
+  `apps/web/app/api/contact` (contact form email through Resend),
+  `apps/web/app/health` (uptime check) and `apps/ai-support/app/ai/chat`
+  (Gemini when `GEMINI_API_KEY` is set, mock replies otherwise). Their logic is
+  in `apps/web/lib/contact.ts` and `apps/ai-support/lib/ai-chat.ts`.
 - `packages/api`: shared fetch client and React hooks. Endpoint-specific modules
   are intentionally present and should be filled with typed wrappers as the API
   matures.
@@ -43,7 +45,7 @@ workspace packages where needed. `web`, `company`, and `ai-support` also use
 - `packages/config`: shared site/project constants.
 - `packages/eslint-config`: shared ESLint flat configs.
 - `packages/typescript-config`: shared TypeScript presets.
-- `scripts` and `docs`: VPS deploy automation and deployment notes.
+- `docs`: deployment notes (`docs/deployment.md`) and marketing material.
 
 ## Turborepo
 
@@ -77,12 +79,8 @@ Run from the repo root unless a task explicitly requires another directory.
 - Lint: `npm run lint`
 - Type check: `npm run check-types`
 - Format TypeScript/Markdown: `npm run format`
-- Backend dev: `cd backend` then `python main.py` or
-  `uvicorn main:app --host 0.0.0.0 --port 8001 --reload`
-- Backend dependencies: `cd backend` then install from `requirements.txt`
-
-There is currently no root `test` script. When tests are added, expose them
-through package scripts and add a root `test` script using Turbo.
+- Test: `npm test` (runs each workspace's `test` script through Turbo; `web`
+  uses Vitest)
 
 ## Architecture Rules
 
@@ -91,33 +89,32 @@ through package scripts and add a root `test` script using Turbo.
 - Keep shared API clients, API hooks, and shared API response types in
   `packages/api`.
 - `crm`, `hris`, `pos`, and `ai-support` already depend on `@repo/api`; route
-  reusable backend calls through that package.
+  reusable API calls through that package.
 - `web` and `company` are public marketing sites and do not currently depend on
   `@repo/api`. App-local one-off form submissions may use a local helper or a
-  relative/proxied endpoint, but reusable backend access should be promoted to
+  relative/proxied endpoint, but reusable API access should be promoted to
   `packages/api` and the app dependency/`transpilePackages` should be updated.
 - Keep packages independent from `apps/*`; packages must never import app code.
 - Next apps are configured for `output: "standalone"`, shared security headers
   from `next-security-headers.cjs`, and root output tracing. Keep these aligned
   when changing app-level Next config.
-- Backend route handlers should stay thin. Put validation in `schemas`, shared
-  dependencies in `api/deps.py`, configuration in `core/config.py`, and future
-  database/security code in `core/database.py` and `core/security.py`.
-- Auth and PostgreSQL are scaffolded but not fully implemented. New backend code
-  must be easy to wire into async SQLAlchemy sessions and JWT dependencies.
+- Route handlers in `app/**/route.ts` should stay thin: parse the request,
+  read `process.env`, and call a function in the app's `lib/` that takes its
+  environment and `fetch` as arguments, so it can be tested without Next.js.
+- Route handlers run on the server; keep secrets in server-only env vars (no
+  `NEXT_PUBLIC_` prefix) and read them inside the handler, not at module scope.
 
 ## Environment and Deployment
 
-- Public frontend API env name is `NEXT_PUBLIC_API_URL`. Keep deployment configs
-- Backend env values include `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`,
-  `BACKEND_CORS_ORIGINS`, `DATABASE_URL`, `GEMINI_API_KEY`, and
-  `OPENAI_API_KEY`.
+- API calls go to the app's own origin. `NEXT_PUBLIC_API_URL` is optional and
+  only overrides that.
+- Server-only env values: `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`
+  (`web`) and `GEMINI_API_KEY`, `GEMINI_MODEL` (`ai-support`). Each app has an
+  `.env.example`; list new env values there, in `turbo.json` `globalEnv`, and
+  in `docs/deployment.md`.
 - Do not commit `.env` files or secrets.
-- `docs/deployment.md` documents the VPS deployment flow.
-- `scripts/vps-pull-deploy.sh` is the current multi-app pull deploy path and
-  deploys `web`, `company`, `hris`, `crm`, `pos`, `ai-support`, and `backend`.
-- `scripts/deploy-vps.sh` is the older artifact deploy path for `web` and
-  `backend`; update it deliberately if it is brought back into active use.
+- `docs/deployment.md` documents domains, builds and environment variables;
+  each app is deployed as its own Node.js app.
 
 ## Dependency Rules
 
@@ -139,16 +136,13 @@ tables manually with React state, `@repo/ui`, `clsx`/`cn`, and Tailwind CSS. Use
 
 ## Naming Conventions
 
-- Files and folders: kebab-case for frontend files and directories, snake_case
-  for Python modules.
+- Files and folders: kebab-case.
 - React components: PascalCase exports from kebab-case files, for example
   `CustomerTable` from `customer-table.tsx`.
 - React hooks: `useSomething` in camelCase.
 - TypeScript variables/functions: camelCase.
 - TypeScript types/interfaces: PascalCase.
 - Constants: UPPER_SNAKE_CASE only for true constants and environment keys.
-- Python variables/functions/modules: snake_case.
-- Python classes and Pydantic models: PascalCase.
 - API paths: lowercase kebab-case or stable resource names, for example
   `/api/employees`.
 
@@ -163,7 +157,7 @@ Use concise conventional commit messages:
 - `chore(deps): update lockfile`
 
 Keep scopes aligned with workspace names or domains: `web`, `company`, `crm`,
-`hris`, `pos`, `ai-support`, `api`, `ui`, `backend`, `config`, `deploy`, or
+`hris`, `pos`, `ai-support`, `api`, `ui`, `config`, `deploy`, or
 `docs`.
 
 ## Pre-Commit Checklist
@@ -172,8 +166,10 @@ Keep scopes aligned with workspace names or domains: `web`, `company`, `crm`,
 - Run `npm run check-types` for TypeScript changes.
 - Run `npm run build` when touching shared packages, Next.js config, deploy
   config, or cross-app behavior.
-- For backend changes, run the FastAPI service locally and validate `/health`
-  plus changed endpoints.
+- Run `npm test` when changing logic that has tests, and add tests for new API
+  route logic.
+- For API route changes, start the app with `npm run dev:<app>` and call the
+  changed routes.
 - Confirm reusable API calls go through `@repo/api`.
 - Confirm no forbidden dependencies were added to any `package.json`.
 - Confirm reusable UI belongs in `packages/ui`, not duplicated across apps.

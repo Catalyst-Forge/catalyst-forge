@@ -9,17 +9,14 @@
 <p align="center">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" />
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white" />
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.109+-009688?logo=fastapi&logoColor=white" />
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Ready-4169E1?logo=postgresql&logoColor=white" />
   <img alt="Turborepo" src="https://img.shields.io/badge/Turborepo-2.9-EF4444?logo=turborepo&logoColor=white" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white" />
 </p>
 
 ## Overview
 
 CatalystForge is a digital solution company focused on building practical, scalable software for business operations, customer engagement, HR processes, sales workflows, and corporate digital presence.
 
-This repository is the CatalystForge product ecosystem in one Turborepo monorepo. It contains multiple Next.js applications, a FastAPI backend, shared UI components, shared API wrappers, and centralized development configuration.
+This repository is the CatalystForge product ecosystem in one Turborepo monorepo. It contains multiple Next.js applications, each serving its own API through route handlers, shared UI components, shared API wrappers, and centralized development configuration.
 
 The platform is designed for enterprise and corporate clients, especially organizations that need reliable internal systems, customer-facing applications, and maintainable technology foundations.
 
@@ -34,17 +31,6 @@ portofolio cv/
 |   |-- hris/                Human resources information system app
 |   |-- pos/                 Point-of-sale and sales operations app
 |   `-- web/                 Main CatalystForge website and portfolio
-|
-|-- backend/
-|   |-- api/
-|   |   |-- router.py        FastAPI router composition
-|   |   `-- routes/          REST API endpoint modules
-|   |-- core/                Configuration, database, security, and services
-|   |-- models/              SQLAlchemy model placeholders
-|   |-- schemas/             Pydantic response and request schemas
-|   |-- Dockerfile           Backend container definition
-|   |-- main.py              FastAPI application entrypoint
-|   `-- requirements.txt     Python dependencies
 |
 |-- packages/
 |   |-- api/                 Shared API client, endpoint wrappers, and types
@@ -63,7 +49,7 @@ portofolio cv/
 
 | App          | Description                                                       | Stack                                        |
 | ------------ | ----------------------------------------------------------------- | -------------------------------------------- |
-| `ai-support` | AI chatbot and support interface for customer service workflows.  | Next.js, TypeScript, Tailwind CSS, FastAPI   |
+| `ai-support` | AI chatbot and support interface for customer service workflows.  | Next.js, TypeScript, Tailwind CSS, Gemini    |
 | `company`    | Company landing page for corporate presentation and lead capture. | Next.js, TypeScript, Tailwind CSS            |
 | `crm`        | Customer relationship management app for pipelines and clients.   | Next.js, TypeScript, Tailwind CSS, Recharts  |
 | `hris`       | HR and employee management app for operational workflows.         | Next.js, TypeScript, Tailwind CSS, Recharts  |
@@ -82,16 +68,15 @@ portofolio cv/
 
 ## Tech Stack
 
-| Layer      | Technology                                    |
-| ---------- | --------------------------------------------- |
-| Frontend   | Next.js App Router, React, TypeScript         |
-| Backend    | Python, FastAPI, Pydantic, SQLAlchemy         |
-| Database   | PostgreSQL with async-ready `asyncpg` pattern |
-| Monorepo   | Turborepo, npm workspaces                     |
-| Deployment | VPS, Docker, Nginx                            |
-| Styling    | Tailwind CSS, `clsx`, `tailwind-merge`        |
-| Icons      | `lucide-react`                                |
-| Charts     | `recharts`                                    |
+| Layer      | Technology                             |
+| ---------- | -------------------------------------- |
+| Frontend   | Next.js App Router, React, TypeScript  |
+| API        | Next.js route handlers in each app     |
+| Monorepo   | Turborepo, npm workspaces              |
+| Deployment | Node.js web apps (Hostinger)           |
+| Styling    | Tailwind CSS, `clsx`, `tailwind-merge` |
+| Icons      | `lucide-react`                         |
+| Charts     | `recharts`                             |
 
 ## Getting Started
 
@@ -99,9 +84,6 @@ portofolio cv/
 
 - Node.js 18 or newer
 - npm 10.9.2 or compatible npm version
-- Python 3.11 or newer
-- PostgreSQL 14 or newer
-- Docker and Nginx for deployment workflows
 - pnpm support is not configured; this repository currently uses
   `package-lock.json` and `npm@10.9.2`.
 
@@ -118,31 +100,17 @@ cd "portofolio cv"
 npm install
 ```
 
-Backend dependencies:
-
-```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-On macOS or Linux, activate the virtual environment with:
-
-```bash
-source venv/bin/activate
-```
-
 ### Set Up Environment Variables
 
-Create local `.env` files from the relevant examples when available.
+Create local `.env.local` files from the examples of the apps you run:
 
 ```bash
-cp backend/.env.example backend/.env
+cp apps/web/.env.example apps/web/.env.local
+cp apps/ai-support/.env.example apps/ai-support/.env.local
 ```
 
-Use `backend/.env.example` as the backend starting point, then keep local
-secrets in `backend/.env`.
+Every app works without them: the contact form answers that email is not
+configured, and the AI chat gives canned demo replies.
 
 ### Run Development Servers
 
@@ -163,79 +131,59 @@ npm run dev:ai-support
 npm run dev:company
 ```
 
-Run the FastAPI backend:
-
-```bash
-cd backend
-uvicorn main:app --host 0.0.0.0 --port 8001 --reload
-```
-
 ## Development Commands
 
-| Command                               | Description                                                          |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| `npm run dev`                         | Start all app/package dev tasks through Turbo.                       |
-| `npm run dev:web`                     | Start only the main website app.                                     |
-| `npm run dev:crm`                     | Start only the CRM app.                                              |
-| `npm run dev:hris`                    | Start only the HRIS app.                                             |
-| `npm run dev:pos`                     | Start only the POS app.                                              |
-| `npm run dev:ai-support`              | Start only the AI support app.                                       |
-| `npm run dev:company`                 | Start only the company landing page app.                             |
-| `npm run build`                       | Build all apps and packages through Turbo.                           |
-| `npm run lint`                        | Lint all configured workspaces.                                      |
-| `npm run check-types`                 | Run TypeScript checks across workspaces.                             |
-| `npm run format`                      | Format TypeScript, TSX, and Markdown files.                          |
-| `npm --workspace web run build`       | Build a specific app directly.                                       |
-| `npm --workspace web run check-types` | Type-check a specific app directly.                                  |
-| `npm --workspace @repo/ui run lint`   | Lint a specific shared package directly.                             |
-| `npm run test`                        | Not implemented yet. Add it through Turbo when tests are introduced. |
+| Command                               | Description                                    |
+| ------------------------------------- | ---------------------------------------------- |
+| `npm run dev`                         | Start all app/package dev tasks through Turbo. |
+| `npm run dev:web`                     | Start only the main website app.               |
+| `npm run dev:crm`                     | Start only the CRM app.                        |
+| `npm run dev:hris`                    | Start only the HRIS app.                       |
+| `npm run dev:pos`                     | Start only the POS app.                        |
+| `npm run dev:ai-support`              | Start only the AI support app.                 |
+| `npm run dev:company`                 | Start only the company landing page app.       |
+| `npm run build`                       | Build all apps and packages through Turbo.     |
+| `npm run lint`                        | Lint all configured workspaces.                |
+| `npm run check-types`                 | Run TypeScript checks across workspaces.       |
+| `npm run format`                      | Format TypeScript, TSX, and Markdown files.    |
+| `npm --workspace web run build`       | Build a specific app directly.                 |
+| `npm --workspace web run check-types` | Type-check a specific app directly.            |
+| `npm --workspace @repo/ui run lint`   | Lint a specific shared package directly.       |
+| `npm run test`                        | Run every workspace's tests through Turbo.     |
 
 ## Environment Variables
 
-Never commit `.env` files. Keep secrets in local environment files, VPS secrets, or deployment-managed secret stores.
+Never commit `.env` files. Keep secrets in local environment files or the hosting panel's environment settings.
 
-### Backend
+### Server-Only
 
-| Variable               | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `PROJECT_NAME`         | FastAPI project name.                             |
-| `API_V1_STR`           | API route prefix.                                 |
-| `BACKEND_CORS_ORIGINS` | Comma-separated list of allowed frontend origins. |
-| `DATABASE_URL`         | Full PostgreSQL connection URL.                   |
-| `POSTGRES_SERVER`      | PostgreSQL host.                                  |
-| `POSTGRES_USER`        | PostgreSQL username.                              |
-| `POSTGRES_PASSWORD`    | PostgreSQL password.                              |
-| `POSTGRES_DB`          | PostgreSQL database name.                         |
-| `GEMINI_API_KEY`       | Google Gemini API key for AI features.            |
-| `OPENAI_API_KEY`       | OpenAI API key for AI features.                   |
+Read by route handlers when a request arrives, so they never reach the browser.
+
+| Variable         | App          | Description                                                           |
+| ---------------- | ------------ | --------------------------------------------------------------------- |
+| `RESEND_API_KEY` | `web`        | Resend API key for contact form email.                                |
+| `CONTACT_FROM`   | `web`        | Sender address on a domain verified in Resend.                        |
+| `CONTACT_TO`     | `web`        | Inbox for inquiries; defaults to `catalystforgetechnology@gmail.com`. |
+| `GEMINI_API_KEY` | `ai-support` | Google Gemini API key; without it the chat uses demo replies.         |
+| `GEMINI_MODEL`   | `ai-support` | Optional Gemini model; defaults to `gemini-2.5-flash`.                |
 
 ### Frontend Apps
 
-| Variable                               | Description                                                   |
-| -------------------------------------- | ------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL`                  | Public backend API base URL used by `@repo/api` and contact form. |
-| `NEXT_PUBLIC_GA_ID`                    | Optional Google Analytics measurement ID for conversion data. |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional Google Search Console verification token.            |
-| `NEXT_LOCALE`                          | Browser cookie used by the website language switcher.         |
+| Variable                               | Description                                                                                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`                  | Optional. Sends `@repo/api` and contact form calls to another server instead of the app's own origin. |
+| `NEXT_PUBLIC_GA_ID`                    | Optional Google Analytics measurement ID for conversion data.                                         |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional Google Search Console verification token.                                                    |
+| `NEXT_LOCALE`                          | Browser cookie used by the website language switcher.                                                 |
 
 App-specific environment variables should be documented in each app as they are introduced.
 
 ## Deployment
 
-The target deployment model is VPS-based:
-
-- Docker containers for the FastAPI backend and Next.js apps.
-- Nginx as reverse proxy, TLS terminator, and route gateway.
-- PostgreSQL as the primary database.
-- Environment variables managed outside source control.
-
-Current deployment status:
-
-- `backend/Dockerfile` exists and runs the FastAPI service on port `8001`.
-- `scripts/vps-pull-deploy.sh` generates systemd services and Nginx routing for
-  all public and demo apps.
-- `docs/deployment.md` documents the current VPS pull-deploy flow.
-- JWT authentication is WIP and the backend structure is prepared for it.
+Each app is deployed as its own Node.js app on its own (sub)domain, and serves
+its own API routes, so there is no separate backend to run. See
+`docs/deployment.md` for domains, build commands, environment variables and the
+uptime monitor.
 
 ## Contributing
 
@@ -243,7 +191,6 @@ Please follow the conventions in the scoped `AGENTS.md` files before making chan
 
 - `AGENTS.md` for global monorepo rules.
 - `apps/AGENTS.md` for frontend app rules.
-- `backend/AGENTS.md` for FastAPI backend rules.
 - `packages/AGENTS.md` for shared package rules.
 
 Commit messages should use concise conventional commits:

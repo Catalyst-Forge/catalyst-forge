@@ -72,9 +72,9 @@ For `apps/web`:
 
 ## Data Fetching and API Boundaries
 
-- For `crm`, `hris`, `pos`, and `ai-support`, route reusable backend calls
+- For `crm`, `hris`, `pos`, and `ai-support`, route reusable API calls
   through `@repo/api`.
-- `packages/api/src/client.ts` owns raw `fetch` for shared backend calls.
+- `packages/api/src/client.ts` owns raw `fetch` for shared API calls.
 - Endpoint-specific modules such as `dashboard.ts`, `employees.ts`, `sales.ts`,
   and `ai.ts` should be filled with typed wrappers as those APIs mature.
 - `packages/api/src/hooks.ts` provides lightweight local query/mutation hooks.
@@ -83,19 +83,25 @@ For `apps/web`:
 - `web` and `company` currently do not depend on `@repo/api`. One-off public
   form submissions may use an app-local helper or relative/proxied endpoint,
   but reusable API behavior should move to `packages/api`.
-- Do not scatter raw backend URL strings through components. Centralize env
+- Do not scatter raw API URL strings through components. Centralize env
   parsing in a helper or in `@repo/api`.
 - Keep `NEXT_PUBLIC_API_URL` behavior in mind: the centralized env parsing
   lives in `@repo/api`.
 
-Server Component pattern:
+API routes live in the app that serves them, as `app/**/route.ts` handlers
+with their logic in the app's `lib/` (see `apps/web/lib/contact.ts`). A Server
+Component that needs the same data calls that `lib/` function directly:
+`@repo/api` wrappers use relative URLs, which only resolve in the browser.
 
-```tsx
-import { getDashboardStats } from "@repo/api/dashboard";
+Route handler pattern:
 
-export default async function Page() {
-  const stats = await getDashboardStats();
-  return <Dashboard stats={stats} />;
+```ts
+// app/api/employees/route.ts
+import { NextResponse } from "next/server";
+import { listEmployees } from "@/lib/employees";
+
+export function GET() {
+  return NextResponse.json(listEmployees());
 }
 ```
 

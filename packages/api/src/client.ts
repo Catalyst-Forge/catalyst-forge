@@ -1,9 +1,6 @@
-const DEFAULT_API_BASE_URL = "http://localhost:8001";
-
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL ||
-  DEFAULT_API_BASE_URL
-).replace(/\/$/, "");
+// Each app serves its own API through Next.js route handlers, so requests go
+// to the app's own origin unless NEXT_PUBLIC_API_URL points them elsewhere.
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
 export type ApiQueryParams = Record<
   string,
