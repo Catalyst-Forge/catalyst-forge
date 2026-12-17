@@ -4,6 +4,8 @@
   "globalEnv": [
     "CONTACT_FROM",
     "CONTACT_TO",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
     "NEXT_PUBLIC_API_URL",
     "NEXT_PUBLIC_GA_ID",
     "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION",
@@ -21,6 +23,9 @@
     },
     "check-types": {
       "dependsOn": ["^check-types"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
     },
     "dev": {
       "cache": false,
