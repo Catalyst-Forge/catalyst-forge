@@ -4,7 +4,7 @@ import "./globals.css";
 import Providers from "./providers";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ai-support.catalystforge.web.id"),
+  metadataBase: new URL("https://ai.catalystforge.web.id"),
   title: {
     default: "AI Support Demo | CatalystForge",
     template: "%s | AI Support Demo",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "Demo AI support untuk chatbot, ticket triage, dan customer service automation.",
     images: ["https://catalystforge.web.id/opengraph-image"],
-    url: "https://ai-support.catalystforge.web.id",
+    url: "https://ai.catalystforge.web.id",
     siteName: "AI Support Demo",
     type: "website",
   },
