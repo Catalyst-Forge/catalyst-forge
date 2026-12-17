@@ -20,11 +20,13 @@ live.
 ## Building One App
 
 The apps share workspace packages (`@repo/ui`, `@repo/config`, `@repo/api`),
-so install from the repository root and build through Turbo:
+so install from the repository root and build through Turbo. The root
+`package.json` has a `build:<app>` script for each app, because Hostinger's
+build command field only offers the root's scripts:
 
 ```bash
 npm ci
-npx turbo run build --filter=web   # or hris, crm, pos, ai-support, company
+npm run build:web   # or build:hris, build:crm, build:pos, build:ai-support, build:company
 ```
 
 Each app is configured with `output: "standalone"`, and its `postbuild` script
@@ -56,7 +58,7 @@ On Hostinger, add each as its own website from Git, with these settings:
 | Node version     | 22.x                                           |
 | Root directory   | `./`                                           |
 | Package manager  | npm                                            |
-| Build command    | `npx turbo run build --filter=hris`            |
+| Build command    | `npm run build:hris`                           |
 | Output directory | `apps/hris/out`                                |
 | Entry file       | empty, so the output is served as static files |
 
@@ -74,7 +76,7 @@ For an app built by Hostinger from `main` (shown for `web`; swap the app name):
 | Node version     | 22.x                                                                  |
 | Root directory   | `./` (the repository root, so workspaces install)                     |
 | Package manager  | npm                                                                   |
-| Build command    | `npx turbo run build --filter=web`                                    |
+| Build command    | `npm run build:web`                                                   |
 | Output directory | empty                                                                 |
 | Entry file       | `apps/web/.next/standalone/apps/web/server.js`                        |
 | Env              | `HOSTNAME=0.0.0.0`, `NODE_ENV=production`, and the app's values below |

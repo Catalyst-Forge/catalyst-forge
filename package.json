@@ -3,6 +3,12 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "build:web": "turbo run build --filter=web",
+    "build:company": "turbo run build --filter=company",
+    "build:hris": "turbo run build --filter=hris",
+    "build:crm": "turbo run build --filter=crm",
+    "build:pos": "turbo run build --filter=pos",
+    "build:ai-support": "turbo run build --filter=ai-support",
     "dev": "turbo run dev",
     "dev:web": "turbo run dev --filter=web",
     "dev:hris": "turbo run dev --filter=hris",
