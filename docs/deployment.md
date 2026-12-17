@@ -27,17 +27,36 @@ npm ci
 npx turbo run build --filter=web   # or hris, crm, pos, ai-support, company
 ```
 
-Each app is configured with `output: "standalone"`. To run a build:
+Each app is configured with `output: "standalone"`, and its `postbuild` script
+(`scripts/prepare-standalone.mjs`) copies `.next/static` and `public` into the
+standalone folder, so a build runs on its own:
 
 ```bash
-cd apps/web
-node .next/standalone/apps/web/server.js
+HOSTNAME=0.0.0.0 node apps/web/.next/standalone/apps/web/server.js
 ```
 
-The standalone server does not copy static assets for you: copy
-`apps/<app>/.next/static` to `.next/standalone/apps/<app>/.next/static` and
-`apps/<app>/public` to `.next/standalone/apps/<app>/public` first. `npm run
-start` inside the app folder (`next start`) also works and needs no copying.
+The server listens on `PORT` (default 3000). Set `HOSTNAME=0.0.0.0`: the
+standalone server binds to `HOSTNAME`, which some hosts set to the machine's
+name.
+
+## Hostinger Node.js App Settings
+
+For an app built by Hostinger from `main` (shown for `web`; swap the app name):
+
+| Setting          | Value                                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| Framework preset | Other                                                                 |
+| Runtime          | Node.js                                                               |
+| Node version     | 22.x                                                                  |
+| Root directory   | `./` (the repository root, so workspaces install)                     |
+| Package manager  | npm                                                                   |
+| Build command    | `npx turbo run build --filter=web`                                    |
+| Output directory | empty                                                                 |
+| Entry file       | `apps/web/.next/standalone/apps/web/server.js`                        |
+| Env              | `HOSTNAME=0.0.0.0`, `NODE_ENV=production`, and the app's values below |
+
+The Business/Unlimited plan allows 5 Node.js apps in total, shared with every
+other site on the plan.
 
 ## Environment Variables
 
