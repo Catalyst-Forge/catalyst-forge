@@ -10,7 +10,9 @@ import {
   LEGAL_NAME,
   LINKEDIN_URL,
 } from "@/lib/company";
-import { getMessages } from "@/lib/i18n";
+import { DEFAULT_LOCALE, getMessages } from "@/lib/i18n";
+import { getServicePath } from "@/lib/locale-paths";
+import { getServicePage, serviceSlugs } from "@/lib/service-pages";
 import "./globals.css";
 
 const siteUrl = "https://catalystforge.web.id";
@@ -74,6 +76,29 @@ export const metadata: Metadata = {
     : {}),
 };
 
+const telephone = "+6285121145387";
+
+// The services on the homepage, so an agent can list what CatalystForge
+// offers without crawling every service page.
+const serviceCatalogJsonLd = {
+  "@type": "OfferCatalog",
+  name: "Layanan CatalystForge",
+  itemListElement: serviceSlugs.map((slug) => {
+    const service = getServicePage(DEFAULT_LOCALE, slug);
+
+    return {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.shortName,
+        description: service.summary,
+        url: `${siteUrl}${getServicePath(DEFAULT_LOCALE, slug)}`,
+        areaServed: "Indonesia",
+      },
+    };
+  }),
+};
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -89,10 +114,11 @@ const organizationJsonLd = {
       "@type": "ContactPoint",
       contactType: "sales",
       email: CONTACT_EMAIL,
-      telephone: "+6285121145387",
+      telephone,
       availableLanguage: ["id", "en"],
     },
   ],
+  hasOfferCatalog: serviceCatalogJsonLd,
   description:
     "CatalystForge membangun company profile, CRM, HRIS, POS, AI support, dashboard, dan sistem operasional untuk bisnis Indonesia.",
   email: CONTACT_EMAIL,
@@ -102,6 +128,7 @@ const organizationJsonLd = {
   name: "CatalystForge",
   // Official profiles only; the demo subdomains are not the same entity.
   sameAs: [LINKEDIN_URL, GITHUB_URL],
+  telephone,
   url: siteUrl,
 };
 
