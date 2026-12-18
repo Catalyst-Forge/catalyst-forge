@@ -37,6 +37,9 @@ import {
   YAxis,
 } from "recharts";
 
+// Recharts 3 sorts tooltip rows by name; list them in series order instead.
+const keepSeriesOrder = () => 0;
+
 type Stage = "Lead" | "Qualified" | "Proposal" | "Negotiation" | "Won";
 type Deal = {
   company: string;
@@ -435,7 +438,7 @@ export default function CrmDashboard() {
                       tick={{ fill: "#64748b", fontSize: 12 }}
                     />
                     <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
-                    <Tooltip />
+                    <Tooltip itemSorter={keepSeriesOrder} />
                     <Area
                       dataKey="pipeline"
                       fill="#1B3A5C22"
