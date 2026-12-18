@@ -12,22 +12,26 @@ export type CookieConsentCopy = Record<Locale, Messages["cookieConsent"]>;
 
 const STORAGE_KEY = "cf_cookie_consent";
 
+function readStoredChoice(): ConsentChoice {
+  if (typeof window === "undefined") return null;
+  const stored = localStorage.getItem(STORAGE_KEY);
+  return stored === "all" || stored === "essential" ? stored : null;
+}
+
 export function CookieConsent({ copy }: { copy: CookieConsentCopy }) {
   const pathname = usePathname();
   const locale: Locale =
     pathname === "/en" || pathname.startsWith("/en/") ? "en" : "id";
   const t = copy[locale];
   const [mounted, setMounted] = useState(false);
-  const [choice, setChoice] = useState<ConsentChoice>(null);
+  // Reading storage here cannot cause a hydration mismatch: nothing renders
+  // until `mounted` turns true, after the first render on both sides.
+  const [choice, setChoice] = useState<ConsentChoice>(readStoredChoice);
   const bannerRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const visible = mounted && choice === null;
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "all" || stored === "essential") {
-      setChoice(stored);
-    }
     // 2s delay ensures hero section paints first → true LCP element
     const timer = setTimeout(() => setMounted(true), 2000);
     return () => clearTimeout(timer);

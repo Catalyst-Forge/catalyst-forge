@@ -23,6 +23,10 @@ export interface LanguageSwitcherProps extends React.HTMLAttributes<HTMLDivEleme
   cookieName?: string;
 }
 
+function persistLocale(cookieName: string, locale: string) {
+  document.cookie = `${cookieName}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
+
 export function LanguageSwitcher({
   currentLocale,
   locales,
@@ -31,10 +35,6 @@ export function LanguageSwitcher({
   className,
   ...props
 }: LanguageSwitcherProps) {
-  function persistLocale(locale: string) {
-    document.cookie = `${cookieName}=${locale}; path=/; max-age=31536000; samesite=lax`;
-  }
-
   return (
     <div
       aria-label={ariaLabel}
@@ -62,7 +62,7 @@ export function LanguageSwitcher({
             hrefLang={locale.lang}
             key={locale.code}
             lang={locale.lang}
-            onClick={() => persistLocale(locale.code)}
+            onClick={() => persistLocale(cookieName, locale.code)}
           >
             {locale.label}
           </a>

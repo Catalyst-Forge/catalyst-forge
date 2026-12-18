@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { LanguageSwitcher } from "../src/language-switcher";
 
 const locales = [
@@ -49,5 +49,23 @@ describe("LanguageSwitcher", () => {
     // Without the optional props nothing changes for existing callers.
     expect(en?.getAttribute("aria-label")).toBeNull();
     expect(en?.getAttribute("lang")).toBeNull();
+  });
+
+  it("remembers the chosen language in the locale cookie", () => {
+    const { container } = render(
+      React.createElement(LanguageSwitcher, {
+        ariaLabel: "Bahasa",
+        cookieName: "TEST_LOCALE",
+        currentLocale: "id",
+        locales,
+      }),
+    );
+    // jsdom cannot navigate; the cookie is written before the default action.
+    container.addEventListener("click", (event) => event.preventDefault());
+    const en = container.querySelectorAll("a")[1];
+
+    fireEvent.click(en!);
+
+    expect(document.cookie).toContain("TEST_LOCALE=en");
   });
 });

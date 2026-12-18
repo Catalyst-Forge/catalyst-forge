@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type FocusEvent,
   type TouchEvent,
@@ -31,6 +31,13 @@ type HeroShowcaseProps = {
 };
 
 const INTERVAL_MS = 4200;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 /**
  * Where a card sits relative to the front one: the next two peek out behind
@@ -69,14 +76,12 @@ function cardStyle(offset: number, count: number): CSSProperties {
 export function HeroShowcase({ slides, label, nextLabel }: HeroShowcaseProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [still, setStill] = useState(false);
+  const still = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
   const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStill(true);
-    }
-  }, []);
 
   const slide = slides[active] ?? slides[0];
   if (!slide) return null;
