@@ -65,8 +65,8 @@ For `apps/web`:
 - Use `getMessages`, `isLocale`, `LOCALES`, and `type Messages` from
   `@/lib/i18n`.
 - Keep localized metadata in sync with page content.
-- Preserve the `NEXT_LOCALE` middleware behavior unless intentionally changing
-  locale routing.
+- Preserve the `NEXT_LOCALE` proxy (`apps/web/proxy.ts`) behavior unless
+  intentionally changing locale routing.
 - Prefer shared section components that receive `messages` over duplicating page
   markup per locale.
 

@@ -1,6 +1,9 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": ["next-security-headers.cjs"],
+  "globalDependencies": [
+    "next-security-headers.cjs",
+    "scripts/prepare-static.mjs"
+  ],
   "globalEnv": [
     "CONTACT_FROM",
     "CONTACT_TO",

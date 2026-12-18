@@ -33,8 +33,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
 ${securityHeaders.map(({ key, value }) => `  Header always set ${key} ${quote(value)}`).join("\n")}
 
-  # Pages must be revalidated; _next/static/.htaccess caches hashed assets.
-  <FilesMatch "\\.html$">
+  # Pages and their router payloads (.txt) have no hash in their names, so
+  # they must be revalidated; _next/static/.htaccess caches hashed assets.
+  <FilesMatch "\\.(html|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

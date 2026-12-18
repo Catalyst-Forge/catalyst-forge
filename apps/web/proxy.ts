@@ -14,7 +14,7 @@ function getRedirectOrigin(request: NextRequest) {
   return `${protocol}://${hostname}`;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const preferredLocale = request.cookies.get(LANGUAGE_COOKIE)?.value;
 
   if (request.nextUrl.pathname === "/" && preferredLocale === "en") {
