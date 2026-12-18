@@ -98,10 +98,12 @@ export function useApiQuery<T>(
 
   useEffect(() => {
     if (!enabled) {
-      setIsLoading(false);
       return;
     }
 
+    // refetch marks the request as in flight before it awaits the API; that
+    // state tracks the external request, so it belongs in this effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refetch().catch(() => undefined);
   }, [enabled, keySignature, refetch]);
 
@@ -110,8 +112,9 @@ export function useApiQuery<T>(
     error,
     isError: error !== null,
     isFetching,
-    isLoading,
-    isPending: isLoading,
+    // A disabled query never loads, whatever an earlier run left behind.
+    isLoading: enabled && isLoading,
+    isPending: enabled && isLoading,
     refetch,
   };
 }

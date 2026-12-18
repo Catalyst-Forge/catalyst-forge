@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   CalendarCheck2,
@@ -31,17 +31,21 @@ const implementationSteps = [
   "Deploy VPS/domain sampai siap demo",
 ];
 
+const subscribeToNothing = () => () => {};
+
 export function ContactPersonModal({
   open,
   onClose,
   featureName = "fitur ini",
   appName = "demo app",
 }: ContactPersonModalProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // False while rendering on the server, true in the browser: the portal
+  // needs document.body, which only exists on the client.
+  const mounted = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!open) {
