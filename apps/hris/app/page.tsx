@@ -30,6 +30,9 @@ import {
   YAxis,
 } from "recharts";
 
+// Recharts 3 sorts tooltip rows by name; list them in series order instead.
+const keepSeriesOrder = () => 0;
+
 type Employee = {
   department: string;
   employment: "Permanent" | "Contract" | "Probation";
@@ -327,6 +330,7 @@ export default function HRISDashboard() {
                 <XAxis dataKey="day" tick={{ fill: "#94a3b8", fontSize: 12 }} />
                 <YAxis tick={{ fill: "#94a3b8", fontSize: 12 }} />
                 <Tooltip
+                  itemSorter={keepSeriesOrder}
                   contentStyle={{
                     background: "#181825",
                     border: "1px solid rgba(255,255,255,0.08)",
@@ -371,6 +375,7 @@ export default function HRISDashboard() {
                 />
                 <YAxis tick={{ fill: "#94a3b8", fontSize: 12 }} />
                 <Tooltip
+                  itemSorter={keepSeriesOrder}
                   contentStyle={{
                     background: "#181825",
                     border: "1px solid rgba(255,255,255,0.08)",
