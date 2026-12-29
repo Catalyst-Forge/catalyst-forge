@@ -48,7 +48,7 @@ export function mockChatReply(message: string): string {
     return "Our enterprise pricing depends on the scale of your deployment. I can connect you with sales for a precise quote.";
   }
   if (text.includes("tech") || text.includes("stack")) {
-    return "We primarily use Next.js, FastAPI, and PostgreSQL, deployed on GCP using Cloud Run.";
+    return "We primarily use Next.js, TypeScript, and Tailwind CSS.";
   }
   if (text.includes("reset password")) {
     return "I've sent a password reset link to your registered email address.";
@@ -105,6 +105,8 @@ export async function generateGeminiReply(
 
 type ReplyOptions = {
   env: AiChatEnv;
+  /** Counts a Gemini call; true when the total allowance is used up. */
+  isGeminiLimited?: () => boolean;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
 };
@@ -114,9 +116,21 @@ const defaultSleep = (ms: number) =>
 
 export async function createChatReply(
   message: string,
-  { env, fetchImpl = fetch, sleep = defaultSleep }: ReplyOptions,
+  {
+    env,
+    isGeminiLimited = () => false,
+    fetchImpl = fetch,
+    sleep = defaultSleep,
+  }: ReplyOptions,
 ): Promise<AiChatResponse> {
   const apiKey = env.GEMINI_API_KEY;
+
+  if (apiKey && isGeminiLimited()) {
+    return {
+      reply: mockChatReply(message),
+      context: { provider: "mock", reason: "gemini_limit" },
+    };
+  }
 
   if (apiKey) {
     try {

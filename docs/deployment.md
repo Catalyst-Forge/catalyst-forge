@@ -162,10 +162,11 @@ to send an app's API calls to another server.
 | ------------------- | ------------ | ----------------------------------------------------------------------------------------- |
 | `POST /api/contact` | `web`        | Validates the contact form and sends it through Resend; 5 requests per IP per 10 minutes. |
 | `GET /health`       | `web`        | `{"status":"ok"}`, for the uptime monitor.                                                |
-| `POST /ai/chat`     | `ai-support` | Gemini reply, or a canned reply when Gemini is not configured or fails.                   |
+| `POST /ai/chat`     | `ai-support` | Gemini reply, or a canned reply when Gemini is not configured, fails or hits its limit.   |
 
-The rate limit is kept in memory, so it is per server process and resets on a
-restart.
+`/ai/chat` allows 10 messages per IP and 100 Gemini calls in total per 10
+minutes. The rate limits are kept in memory, so they are per server process and
+reset on a restart.
 
 ## Email Provider
 
