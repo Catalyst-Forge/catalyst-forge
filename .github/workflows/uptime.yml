@@ -8,7 +8,7 @@ on:
   schedule:
     # Every 15 minutes, but not on :00, when GitHub is busiest and may delay or
     # drop scheduled runs.
-    - cron: "4,19,34,49 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 # The job only makes outbound requests, so it needs no token permissions.
