@@ -1,5 +1,6 @@
 const path = require("path");
 const { headers: securityHeaders } = require("../../next-security-headers.cjs");
+const { nextRedirects } = require("../../old-domain-redirects.cjs");
 
 // RFC 8288 Link header on the homepages pointing AI agents at llms.txt, the
 // Markdown summary of the site, so they need not guess where it lives.
@@ -34,8 +35,8 @@ const nextConfig = {
   },
   transpilePackages: ["@repo/ui", "@repo/config"],
   headers,
-  // Old standalone pages that now live as sections of the homepage.
   async redirects() {
+    // Old standalone pages that now live as sections of the homepage.
     const sections = {
       products: "products",
       process: "process",
@@ -44,6 +45,7 @@ const nextConfig = {
     };
 
     return [
+      ...nextRedirects({ apiPrefix: "api/" }),
       ...Object.entries(sections).flatMap(([path, section]) => [
         { source: `/${path}`, destination: `/#${section}`, permanent: true },
         {

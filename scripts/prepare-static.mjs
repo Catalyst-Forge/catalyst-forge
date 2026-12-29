@@ -1,9 +1,10 @@
 // Runs as the `postbuild` of apps built with `output: "export"` (npm runs it
 // in the app's own folder). Static hosting has no Next.js server to send the
 // security headers from next-security-headers.cjs, so this writes them into
-// out/.htaccess for Apache/LiteSpeed, together with caching rules and the 404
-// page. The out/ folder is then the whole site. HTTPS redirects are left to
-// the host's own setting, to avoid loops behind its proxy.
+// out/.htaccess for Apache/LiteSpeed, together with caching rules, the 404
+// page and the redirect from the old domain. The out/ folder is then the whole
+// site. HTTPS redirects are left to the host's own setting, to avoid loops
+// behind its proxy.
 
 import { existsSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,6 +23,10 @@ if (!existsSync(outDir)) {
 process.env.NODE_ENV = "production";
 const require = createRequire(import.meta.url);
 const { securityHeaders } = require("../next-security-headers.cjs");
+const { htaccessRedirect } = require("../old-domain-redirects.cjs");
+
+// Each static app is served on the subdomain it is named after.
+const subdomain = path.basename(process.cwd());
 
 const quote = (value) =>
   `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
@@ -29,6 +34,8 @@ const quote = (value) =>
 const htaccess = `# Written by scripts/prepare-static.mjs at build time; do not edit.
 Options -Indexes
 ErrorDocument 404 /404.html
+
+${htaccessRedirect(subdomain)}
 
 <IfModule mod_headers.c>
 ${securityHeaders.map(({ key, value }) => `  Header always set ${key} ${quote(value)}`).join("\n")}
