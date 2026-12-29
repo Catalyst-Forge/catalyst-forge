@@ -1,6 +1,5 @@
 const path = require("path");
 const { headers } = require("../../next-security-headers.cjs");
-const { nextRedirects } = require("../../old-domain-redirects.cjs");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -18,9 +17,6 @@ const nextConfig = {
   },
   transpilePackages: ["@repo/ui", "@repo/config", "@repo/api"],
   headers,
-  async redirects() {
-    return nextRedirects({ subdomain: "ai", apiPrefix: "ai/chat" });
-  },
 };
 
 module.exports = nextConfig;

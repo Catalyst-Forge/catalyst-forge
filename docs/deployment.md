@@ -17,25 +17,15 @@ live.
 | `ai.catalystforge.co.id`         | `apps/ai-support` | 3004        |
 | `company.catalystforge.co.id`    | `apps/company`    | 3005        |
 
-## Moving from catalystforge.web.id
+## Old Domain
 
-The sites used to live on `catalystforge.web.id`, with the same subdomains.
-`old-domain-redirects.cjs` redirects every page there to the same page on
-`catalystforge.co.id`. It matches on the host name, so one build serves both
-domains: `web` and `ai-support` redirect in `next.config.js`, and the static
-apps in their generated `.htaccess`.
+The sites used to live on `catalystforge.web.id`, with the same subdomains. Its
+six websites are still on Hostinger, but only redirect: `public_html/.htaccess`
+of each is a copy of `deploy/old-domain.htaccess`, which sends every page to the
+same page on `catalystforge.co.id`. They run no Node.js process, and their Git
+auto-deploy is off, because a build would replace the redirect with the app.
 
-The old sites deploy from `main` too, so they start redirecting as soon as the
-move is merged. Do it in this order, or visitors land on a domain with no site:
-
-1. Add six websites on the new domain in Hostinger, with the settings below,
-   deploying from the migration branch. Copy the environment variables of `web`
-   and `ai-support` from the old sites.
-2. Check that all six answer `200` over HTTPS, and `/health` on the main one.
-3. Merge to `main`, then switch the new websites to deploy from `main`.
-4. Check that old URLs redirect, and use Change of Address in Search Console.
-
-Keep the old domain registered and its six websites deployed for as long as the
+Keep the old domain registered and its websites in place for as long as the
 redirects should work.
 
 Email still uses the old domain: `info@catalystforge.web.id` (forwarded by
@@ -111,8 +101,11 @@ Do not set `NODE_ENV=production` here: Hostinger applies these values to the
 install step too, so npm skips devDependencies and the build fails with
 `turbo: command not found`. The standalone `server.js` sets `NODE_ENV` itself.
 
-The Business/Unlimited plan documents a cap of 5 Node.js apps, shared with every
-other site on the plan.
+All websites on the plan share one hosting account and its process limit, also
+the ones that are not CatalystForge's. Each Node.js app needs its own process,
+which stops after 5 minutes without requests. When the account runs out, apps
+that have to start answer `503` or hang, on any of those websites. So keep the
+number of Node.js apps low, and do not request all sites at once to test them.
 
 ## Environment Variables
 
