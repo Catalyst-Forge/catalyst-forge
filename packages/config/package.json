@@ -7,7 +7,7 @@
     "./site": "./site.ts"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.3.5",
     "typescript": "6.0.3"
   }
 }
