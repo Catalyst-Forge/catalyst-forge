@@ -30,9 +30,9 @@ redirects should work.
 
 The contact form sends from `noreply@catalystforge.co.id` (`CONTACT_FROM`),
 through the Resend records in the DNS of `catalystforge.co.id`
-(`resend._domainkey`, `rsend` and `send`). The public address is still
-`info@catalystforge.web.id`, forwarded by ImprovMX. Before changing it, set up
-ImprovMX for the new domain.
+(`resend._domainkey`, `rsend` and `send`). The public address is
+`info@catalystforge.co.id`. ImprovMX forwards it to the team's inbox, through
+the `MX` and SPF records of the domain.
 
 ## Deploying
 
