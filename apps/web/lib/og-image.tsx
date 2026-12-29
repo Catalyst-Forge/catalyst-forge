@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const ogImageSize = {
@@ -23,14 +25,24 @@ function clamp(text: string, max: number) {
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:—-]+$/, "")}…`;
 }
 
+/** The logo as a data URL, because ImageResponse cannot load local paths. */
+async function loadLogo() {
+  const logo = await readFile(
+    join(process.cwd(), "public/icon-192.png"),
+    "base64",
+  );
+  return `data:image/png;base64,${logo}`;
+}
+
 /** Shared social preview card used by every opengraph-image route. */
-export function renderOgImage({
+export async function renderOgImage({
   eyebrow,
   title,
   description,
   chips = [],
 }: OgImageInput) {
   const titleSize = title.length > 48 ? 60 : 72;
+  const logo = await loadLogo();
 
   return new ImageResponse(
     <div
@@ -47,21 +59,20 @@ export function renderOgImage({
       }}
     >
       <div style={{ alignItems: "center", display: "flex", gap: "18px" }}>
+        {/* The logo is dark blue, so it needs a white tile on this background. */}
         <div
           style={{
             alignItems: "center",
-            background: "rgba(255,255,255,0.12)",
-            border: "2px solid rgba(255,255,255,0.22)",
+            background: "white",
             borderRadius: "18px",
             display: "flex",
-            fontSize: 42,
-            fontWeight: 800,
-            height: 76,
+            height: 84,
             justifyContent: "center",
-            width: 76,
+            width: 84,
           }}
         >
-          CF
+          {/* eslint-disable-next-line @next/next/no-img-element -- next/image does not work in ImageResponse */}
+          <img src={logo} alt="" height={66} width={66} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 42, fontWeight: 800 }}>CatalystForge</span>
