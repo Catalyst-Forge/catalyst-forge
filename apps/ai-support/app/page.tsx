@@ -13,6 +13,7 @@ import {
   BarChart3,
   Settings,
 } from "lucide-react";
+import { ApiError } from "@repo/api/client";
 import { useAiChat } from "@repo/api/hooks";
 import { motion, AnimatePresence } from "framer-motion";
 import { ContactPersonModal } from "@repo/ui/contact-person-modal";
@@ -99,12 +100,22 @@ export default function AiSupportApp() {
             setMessages((prev) => [...prev, reply]);
           }, 500);
         },
-        onError: () => {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === newMessage.id ? { ...m, status: "error" } : m,
+        onError: (error) => {
+          const content =
+            error instanceof ApiError && error.status === 429
+              ? "You have reached the message limit for this demo. Please try again in about 10 minutes."
+              : "Your message could not be sent. Please try again.";
+          setMessages((prev) => [
+            ...prev.map((m) =>
+              m.id === newMessage.id ? { ...m, status: "error" as const } : m,
             ),
-          );
+            {
+              id: (Date.now() + 1).toString(),
+              role: "assistant",
+              content,
+              timestamp: new Date(),
+            },
+          ]);
         },
       },
     );
