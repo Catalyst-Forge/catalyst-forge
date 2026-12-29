@@ -11,4 +11,4 @@ export const CONTACT_EMAIL = "info@catalystforge.web.id";
 
 // JSON-LD @id of the Organization node in the root layout. Service nodes
 // point their provider at it so agents read them as one company.
-export const ORGANIZATION_ID = "https://catalystforge.web.id/#organization";
+export const ORGANIZATION_ID = "https://catalystforge.co.id/#organization";

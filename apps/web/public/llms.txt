@@ -6,30 +6,30 @@ CatalystForge is a software house based in Bandung, Indonesia, serving businesse
 
 ## Core Pages
 
-- [Home](https://catalystforge.web.id): Main landing page with service overview
-- [Privacy Policy](https://catalystforge.web.id/privacy): Kebijakan Privasi (Bahasa Indonesia)
-- [Terms of Service](https://catalystforge.web.id/terms): Ketentuan Layanan (Bahasa Indonesia)
-- [English Home](https://catalystforge.web.id/en): English version of the main site
-- [English Privacy](https://catalystforge.web.id/en/privacy): English privacy policy
-- [English Terms](https://catalystforge.web.id/en/terms): English terms of service
+- [Home](https://catalystforge.co.id): Main landing page with service overview
+- [Privacy Policy](https://catalystforge.co.id/privacy): Kebijakan Privasi (Bahasa Indonesia)
+- [Terms of Service](https://catalystforge.co.id/terms): Ketentuan Layanan (Bahasa Indonesia)
+- [English Home](https://catalystforge.co.id/en): English version of the main site
+- [English Privacy](https://catalystforge.co.id/en/privacy): English privacy policy
+- [English Terms](https://catalystforge.co.id/en/terms): English terms of service
 
 ## Services
 
 Each service page is available in Indonesian and English and links to its demo and case study.
 
-- [Company Profile Website](https://catalystforge.web.id/en/company-profile): Corporate website development ([Bahasa Indonesia](https://catalystforge.web.id/company-profile))
-- [Custom CRM](https://catalystforge.web.id/en/custom-crm): Sales pipeline, follow-up, and customer data systems ([Bahasa Indonesia](https://catalystforge.web.id/custom-crm))
-- [Custom HRIS](https://catalystforge.web.id/en/custom-hris): Employee data, attendance, leave, and payroll summary systems ([Bahasa Indonesia](https://catalystforge.web.id/custom-hris))
-- [Custom POS](https://catalystforge.web.id/en/custom-pos): Checkout, inventory, and sales reporting systems ([Bahasa Indonesia](https://catalystforge.web.id/custom-pos))
-- [AI Support](https://catalystforge.web.id/en/ai-support): AI chatbots with knowledge base and human handoff ([Bahasa Indonesia](https://catalystforge.web.id/ai-support))
+- [Company Profile Website](https://catalystforge.co.id/en/company-profile): Corporate website development ([Bahasa Indonesia](https://catalystforge.co.id/company-profile))
+- [Custom CRM](https://catalystforge.co.id/en/custom-crm): Sales pipeline, follow-up, and customer data systems ([Bahasa Indonesia](https://catalystforge.co.id/custom-crm))
+- [Custom HRIS](https://catalystforge.co.id/en/custom-hris): Employee data, attendance, leave, and payroll summary systems ([Bahasa Indonesia](https://catalystforge.co.id/custom-hris))
+- [Custom POS](https://catalystforge.co.id/en/custom-pos): Checkout, inventory, and sales reporting systems ([Bahasa Indonesia](https://catalystforge.co.id/custom-pos))
+- [AI Support](https://catalystforge.co.id/en/ai-support): AI chatbots with knowledge base and human handoff ([Bahasa Indonesia](https://catalystforge.co.id/ai-support))
 
 ## Product Demos
 
-- [Company Profile](https://company.catalystforge.web.id): Company profile site with about, operations, governance, sustainability, and contact pages
-- [CRM Demo](https://crm.catalystforge.web.id): CRM product demo with accounts, pipeline, tasks, and reporting
-- [HRIS Demo](https://hris.catalystforge.web.id): HRIS product demo with employees, attendance, payroll, and performance
-- [POS Demo](https://pos.catalystforge.web.id): POS product demo with sales, inventory, and transactions
-- [AI Support Demo](https://ai.catalystforge.web.id): AI support console with conversations, knowledge base, and chat integration
+- [Company Profile](https://company.catalystforge.co.id): Company profile site with about, operations, governance, sustainability, and contact pages
+- [CRM Demo](https://crm.catalystforge.co.id): CRM product demo with accounts, pipeline, tasks, and reporting
+- [HRIS Demo](https://hris.catalystforge.co.id): HRIS product demo with employees, attendance, payroll, and performance
+- [POS Demo](https://pos.catalystforge.co.id): POS product demo with sales, inventory, and transactions
+- [AI Support Demo](https://ai.catalystforge.co.id): AI support console with conversations, knowledge base, and chat integration
 
 ## Contact
 

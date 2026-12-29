@@ -21,15 +21,15 @@ analytics dan email lead.
 ## Campaign URLs
 
 ```txt
-https://catalystforge.web.id/company-profile?utm_source=google&utm_medium=cpc&utm_campaign=company_profile_id&utm_term=jasa_company_profile
+https://catalystforge.co.id/company-profile?utm_source=google&utm_medium=cpc&utm_campaign=company_profile_id&utm_term=jasa_company_profile
 
-https://catalystforge.web.id/custom-crm?utm_source=linkedin&utm_medium=outbound&utm_campaign=crm_b2b_id&utm_content=pain_sales_followup
+https://catalystforge.co.id/custom-crm?utm_source=linkedin&utm_medium=outbound&utm_campaign=crm_b2b_id&utm_content=pain_sales_followup
 
-https://catalystforge.web.id/custom-hris?utm_source=email&utm_medium=outbound&utm_campaign=hris_ops_id&utm_content=manual_payroll
+https://catalystforge.co.id/custom-hris?utm_source=email&utm_medium=outbound&utm_campaign=hris_ops_id&utm_content=manual_payroll
 
-https://catalystforge.web.id/custom-pos?utm_source=whatsapp&utm_medium=outbound&utm_campaign=pos_retail_id&utm_content=inventory_report
+https://catalystforge.co.id/custom-pos?utm_source=whatsapp&utm_medium=outbound&utm_campaign=pos_retail_id&utm_content=inventory_report
 
-https://catalystforge.web.id/ai-support?utm_source=linkedin&utm_medium=outbound&utm_campaign=ai_support_id&utm_content=repeated_questions
+https://catalystforge.co.id/ai-support?utm_source=linkedin&utm_medium=outbound&utm_campaign=ai_support_id&utm_content=repeated_questions
 ```
 
 ## Implemented Tracking

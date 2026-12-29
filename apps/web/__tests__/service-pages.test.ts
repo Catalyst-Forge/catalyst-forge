@@ -15,7 +15,7 @@ import {
   serviceSlugs,
 } from "@/lib/service-pages";
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 
 function collectStrings(value: unknown): string[] {
   if (typeof value === "string") return [value];

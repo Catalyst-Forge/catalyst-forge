@@ -4,7 +4,7 @@ import { DemoLeadBar } from "@repo/ui/demo-lead-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://crm.catalystforge.web.id"),
+  metadataBase: new URL("https://crm.catalystforge.co.id"),
   title: {
     default: "Catalyst CRM | Sales Pipeline Demo",
     template: "%s | Catalyst CRM",
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     title: "Catalyst CRM | Sales Pipeline Demo",
     description:
       "Demo CRM profesional untuk pipeline, accounts, tasks, dan sales reports.",
-    images: ["https://catalystforge.web.id/opengraph-image"],
-    url: "https://crm.catalystforge.web.id",
+    images: ["https://catalystforge.co.id/opengraph-image"],
+    url: "https://crm.catalystforge.co.id",
     siteName: "Catalyst CRM",
     type: "website",
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Catalyst CRM | Sales Pipeline Demo",
     description:
       "Pipeline, accounts, follow-up, dan reporting untuk tim sales.",
-    images: ["https://catalystforge.web.id/twitter-image"],
+    images: ["https://catalystforge.co.id/twitter-image"],
   },
 };
 

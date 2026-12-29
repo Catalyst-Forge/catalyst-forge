@@ -3,7 +3,7 @@ import { DemoLeadBar } from "@repo/ui/demo-lead-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://company.catalystforge.web.id"),
+  metadataBase: new URL("https://company.catalystforge.co.id"),
   title: {
     default: "Company Profile Demo | CatalystForge",
     template: "%s | Company Profile Demo",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     title: "Company Profile Demo | CatalystForge",
     description:
       "Showcase company profile untuk perusahaan perkebunan dan pengolahan sawit.",
-    images: ["https://catalystforge.web.id/opengraph-image"],
-    url: "https://company.catalystforge.web.id",
+    images: ["https://catalystforge.co.id/opengraph-image"],
+    url: "https://company.catalystforge.co.id",
     siteName: "PT Sawit Lestari Nusantara",
     type: "website",
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "Company Profile Demo | CatalystForge",
     description:
       "Showcase company profile untuk profil perusahaan modern dan kredibel.",
-    images: ["https://catalystforge.web.id/twitter-image"],
+    images: ["https://catalystforge.co.id/twitter-image"],
   },
 };
 

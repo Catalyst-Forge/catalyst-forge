@@ -49,7 +49,7 @@ export default function TermsPage() {
               </h2>
               <p className="mt-3 leading-relaxed text-[#1A1A2E]/80">
                 Dengan mengakses dan menggunakan situs CatalystForge
-                (catalystforge.web.id), Anda setuju untuk terikat oleh ketentuan
+                (catalystforge.co.id), Anda setuju untuk terikat oleh ketentuan
                 layanan ini. Jika Anda tidak setuju, mohon tidak menggunakan
                 situs ini.
               </p>

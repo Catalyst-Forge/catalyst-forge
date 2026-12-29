@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 
 const ogLocales: Record<Locale, string> = {
   id: "id_ID",

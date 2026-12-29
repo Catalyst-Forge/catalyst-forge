@@ -8,14 +8,30 @@ live.
 
 ## Apps and Domains
 
-| Domain                            | App               | Port in dev |
-| --------------------------------- | ----------------- | ----------- |
-| `catalystforge.web.id` and `www.` | `apps/web`        | 3000        |
-| `hris.catalystforge.web.id`       | `apps/hris`       | 3001        |
-| `crm.catalystforge.web.id`        | `apps/crm`        | 3002        |
-| `pos.catalystforge.web.id`        | `apps/pos`        | 3003        |
-| `ai.catalystforge.web.id`         | `apps/ai-support` | 3004        |
-| `company.catalystforge.web.id`    | `apps/company`    | 3005        |
+| Domain                           | App               | Port in dev |
+| -------------------------------- | ----------------- | ----------- |
+| `catalystforge.co.id` and `www.` | `apps/web`        | 3000        |
+| `hris.catalystforge.co.id`       | `apps/hris`       | 3001        |
+| `crm.catalystforge.co.id`        | `apps/crm`        | 3002        |
+| `pos.catalystforge.co.id`        | `apps/pos`        | 3003        |
+| `ai.catalystforge.co.id`         | `apps/ai-support` | 3004        |
+| `company.catalystforge.co.id`    | `apps/company`    | 3005        |
+
+## Old Domain
+
+The sites used to live on `catalystforge.web.id`, with the same subdomains. Its
+six websites are still on Hostinger, but only redirect: `public_html/.htaccess`
+of each is a copy of `deploy/old-domain.htaccess`, which sends every page to the
+same page on `catalystforge.co.id`. They run no Node.js process, and their Git
+auto-deploy is off, because a build would replace the redirect with the app.
+
+Keep the old domain registered and its websites in place for as long as the
+redirects should work.
+
+Email still uses the old domain: `info@catalystforge.web.id` (forwarded by
+ImprovMX) and the `CONTACT_FROM` sender (verified in Resend). Before changing
+those addresses, set up both services for the new domain, whose default DNS
+rejects all mail (`MX 0 .` and `v=spf1 -all`).
 
 ## Building One App
 
@@ -85,8 +101,11 @@ Do not set `NODE_ENV=production` here: Hostinger applies these values to the
 install step too, so npm skips devDependencies and the build fails with
 `turbo: command not found`. The standalone `server.js` sets `NODE_ENV` itself.
 
-The Business/Unlimited plan documents a cap of 5 Node.js apps, shared with every
-other site on the plan.
+All websites on the plan share one hosting account and its process limit, also
+the ones that are not CatalystForge's. Each Node.js app needs its own process,
+which stops after 5 minutes without requests. When the account runs out, apps
+that have to start answer `503` or hang, on any of those websites. So keep the
+number of Node.js apps low, and do not request all sites at once to test them.
 
 ## Environment Variables
 
@@ -138,15 +157,15 @@ fails the run, and that failed run is the alert.
 What it checks, each with a short timeout and 3 attempts (10 seconds apart) so
 a single network blip does not alert:
 
-- `https://catalystforge.web.id/`, `https://www.catalystforge.web.id/`,
+- `https://catalystforge.co.id/`, `https://www.catalystforge.co.id/`,
   `/about`, `/portfolio` and `/en` return `200`.
-- `http://catalystforge.web.id/` answers `301` with a `Location` on
-  `https://catalystforge.web.id/`.
-- `https://catalystforge.web.id/health` returns `200` and a body containing
+- `http://catalystforge.co.id/` answers `301` with a `Location` on
+  `https://catalystforge.co.id/`.
+- `https://catalystforge.co.id/health` returns `200` and a body containing
   `"status":"ok"`, which proves the `web` server answers requests that are not
   served from a cache.
-- The TLS certificate for `catalystforge.web.id` has more than 14 days left.
-- In a separate step, `https://{company,hris,crm,pos,ai}.catalystforge.web.id/`
+- The TLS certificate for `catalystforge.co.id` has more than 14 days left.
+- In a separate step, `https://{company,hris,crm,pos,ai}.catalystforge.co.id/`
   return `200`. Delete that step if demo downtime should not alert.
 
 Every run writes a table to the run's summary page (Actions tab, open the run).

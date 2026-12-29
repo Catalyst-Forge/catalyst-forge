@@ -45,7 +45,7 @@ export default function TermsPageEn() {
               </h2>
               <p className="mt-3 leading-relaxed text-[#1A1A2E]/80">
                 By accessing and using the CatalystForge website
-                (catalystforge.web.id), you agree to be bound by these terms of
+                (catalystforge.co.id), you agree to be bound by these terms of
                 service. If you do not agree, please do not use this site.
               </p>
             </div>

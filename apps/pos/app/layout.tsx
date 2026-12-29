@@ -3,7 +3,7 @@ import { DemoLeadBar } from "@repo/ui/demo-lead-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pos.catalystforge.web.id"),
+  metadataBase: new URL("https://pos.catalystforge.co.id"),
   title: {
     default: "Catalyst POS | Cashier System Demo",
     template: "%s | Catalyst POS",
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     title: "Catalyst POS | Cashier System Demo",
     description:
       "Demo POS modern untuk kasir, katalog produk, receipt, inventory, dan laporan penjualan.",
-    images: ["https://catalystforge.web.id/opengraph-image"],
-    url: "https://pos.catalystforge.web.id",
+    images: ["https://catalystforge.co.id/opengraph-image"],
+    url: "https://pos.catalystforge.co.id",
     siteName: "Catalyst POS",
     type: "website",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Catalyst POS | Cashier System Demo",
     description:
       "Cashier checkout, product catalog, receipt summary, dan daily sales report.",
-    images: ["https://catalystforge.web.id/twitter-image"],
+    images: ["https://catalystforge.co.id/twitter-image"],
   },
 };
 

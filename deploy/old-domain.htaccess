@@ -1,0 +1,6 @@
+# Sends every page on catalystforge.web.id, and on its subdomains, to the same
+# page on catalystforge.co.id. It is the public_html/.htaccess of the six old
+# websites on Hostinger; see "Old Domain" in docs/deployment.md.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(?:www\.)?((?:(?:ai|company|crm|hris|pos)\.)?)catalystforge\.web\.id$ [NC]
+RewriteRule ^ https://%1catalystforge.co.id%{REQUEST_URI} [R=301,L]

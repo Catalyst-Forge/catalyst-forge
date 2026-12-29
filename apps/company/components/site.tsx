@@ -779,7 +779,7 @@ export function Footer() {
         <div className="flex items-center gap-2 text-xs font-semibold text-[#b7c2ad]">
           Built by{" "}
           <a
-            href="https://catalystforge.web.id"
+            href="https://catalystforge.co.id"
             className="text-[#f2c65d] hover:underline"
           >
             Catalyst Forge

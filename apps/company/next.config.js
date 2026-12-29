@@ -7,6 +7,12 @@ const nextConfig = {
   output: "export",
   trailingSlash: true,
   poweredByHeader: false,
+  experimental: {
+    // Hostinger's build sandbox refuses loopback TCP connections, which
+    // Turbopack's default child processes need to run PostCSS. Worker threads
+    // need no socket.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   images: {
     unoptimized: true,
   },

@@ -21,7 +21,12 @@ const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
   outputFileTracingRoot: path.join(__dirname, "../../"),
-  experimental: {},
+  experimental: {
+    // Hostinger's build sandbox refuses loopback TCP connections, which
+    // Turbopack's default child processes need to run PostCSS. Worker threads
+    // need no socket.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   images: {
     // Resized WebP from the standalone server (sharp is traced into it). The
     // cache lives in each release, so a deploy also refreshes changed images.

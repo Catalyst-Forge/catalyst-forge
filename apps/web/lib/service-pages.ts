@@ -103,23 +103,23 @@ type ServiceBase = {
 
 const serviceBase: Record<ServiceSlug, ServiceBase> = {
   "company-profile": {
-    demoHref: "https://company.catalystforge.web.id",
+    demoHref: "https://company.catalystforge.co.id",
     proofSlugs: ["company-profile-demo"],
   },
   "custom-crm": {
-    demoHref: "https://crm.catalystforge.web.id",
+    demoHref: "https://crm.catalystforge.co.id",
     proofSlugs: ["crm-demo"],
   },
   "custom-hris": {
-    demoHref: "https://hris.catalystforge.web.id",
+    demoHref: "https://hris.catalystforge.co.id",
     proofSlugs: ["hris-demo"],
   },
   "custom-pos": {
-    demoHref: "https://pos.catalystforge.web.id",
+    demoHref: "https://pos.catalystforge.co.id",
     proofSlugs: ["pos-demo"],
   },
   "ai-support": {
-    demoHref: "https://ai.catalystforge.web.id",
+    demoHref: "https://ai.catalystforge.co.id",
     proofSlugs: ["pomeng-chatbot", "ai-support-demo"],
   },
 };

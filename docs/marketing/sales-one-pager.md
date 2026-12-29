@@ -54,5 +54,5 @@ Arahkan prospek ke halaman intent yang paling relevan, lalu minta mereka mengisi
 form inquiry atau lanjut WhatsApp:
 
 ```txt
-https://catalystforge.web.id/custom-crm?utm_source=outbound&utm_medium=whatsapp&utm_campaign=crm_b2b_id
+https://catalystforge.co.id/custom-crm?utm_source=outbound&utm_medium=whatsapp&utm_campaign=crm_b2b_id
 ```
