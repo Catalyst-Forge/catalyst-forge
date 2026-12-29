@@ -28,10 +28,11 @@ auto-deploy is off, because a build would replace the redirect with the app.
 Keep the old domain registered and its websites in place for as long as the
 redirects should work.
 
-Email still uses the old domain: `info@catalystforge.web.id` (forwarded by
-ImprovMX) and the `CONTACT_FROM` sender (verified in Resend). Before changing
-those addresses, set up both services for the new domain, whose default DNS
-rejects all mail (`MX 0 .` and `v=spf1 -all`).
+The contact form sends from `noreply@catalystforge.co.id` (`CONTACT_FROM`),
+through the Resend records in the DNS of `catalystforge.co.id`
+(`resend._domainkey`, `rsend` and `send`). The public address is still
+`info@catalystforge.web.id`, forwarded by ImprovMX. Before changing it, set up
+ImprovMX for the new domain.
 
 ## Building One App
 
