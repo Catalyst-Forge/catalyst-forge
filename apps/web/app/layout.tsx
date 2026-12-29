@@ -14,7 +14,7 @@ import {
 import { getMessages } from "@/lib/i18n";
 import "./globals.css";
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {

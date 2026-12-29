@@ -6,7 +6,7 @@
 // assistants read it to answer questions about CatalystForge, and ai-train=no
 // opts out of model training. Change ai-train to "yes" to allow training too.
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 
 export const dynamic = "force-static";
 

@@ -123,35 +123,35 @@
       {
         "name": "CRM",
         "description": "Pipeline penjualan, kontak, dan follow-up tim sales dalam satu dashboard, sehingga tidak ada lead yang terlewat.",
-        "href": "https://crm.catalystforge.web.id",
+        "href": "https://crm.catalystforge.co.id",
         "image": "/images/portfolio/crm.webp",
         "serviceHref": "/custom-crm"
       },
       {
         "name": "HRIS",
         "description": "Data karyawan, absensi, cuti, dan payroll terkelola rapi tanpa spreadsheet berlapis.",
-        "href": "https://hris.catalystforge.web.id",
+        "href": "https://hris.catalystforge.co.id",
         "image": "/images/portfolio/hris.webp",
         "serviceHref": "/custom-hris"
       },
       {
         "name": "POS",
         "description": "Kasir cepat dengan QRIS, stok real-time, dan laporan penjualan per cabang.",
-        "href": "https://pos.catalystforge.web.id",
+        "href": "https://pos.catalystforge.co.id",
         "image": "/images/portfolio/pos.webp",
         "serviceHref": "/custom-pos"
       },
       {
         "name": "AI Support",
         "description": "Chatbot AI yang menjawab pelanggan 24/7 dari knowledge base bisnis Anda, lalu meneruskan ke tim saat dibutuhkan.",
-        "href": "https://ai.catalystforge.web.id",
+        "href": "https://ai.catalystforge.co.id",
         "image": "/images/portfolio/ai-support.webp",
         "serviceHref": "/ai-support"
       },
       {
         "name": "Company Profile",
         "description": "Website perusahaan yang cepat, rapi di HP, dan mudah ditemukan di Google untuk membangun kepercayaan calon klien.",
-        "href": "https://company.catalystforge.web.id",
+        "href": "https://company.catalystforge.co.id",
         "image": "/images/portfolio/company.webp",
         "serviceHref": "/company-profile"
       }
@@ -418,7 +418,7 @@
         "metrics": ["Pipeline end-to-end", "Dashboard reporting real-time", "Kontrol akses berbasis peran"],
         "image": "/images/portfolio/crm.webp",
         "features": ["Dashboard pipeline penjualan", "Manajemen akun & kontak", "Task & follow-up tracking", "Reporting & analytics real-time", "Role-based access control", "Export data"],
-        "demoUrl": "https://crm.catalystforge.web.id"
+        "demoUrl": "https://crm.catalystforge.co.id"
       },
       {
         "slug": "hris-demo",
@@ -432,7 +432,7 @@
         "metrics": ["Data karyawan terpusat", "Absensi & payroll terintegrasi", "Dashboard performa"],
         "image": "/images/portfolio/hris.webp",
         "features": ["Data karyawan terpusat", "Absensi & attendance tracking", "Manajemen payroll", "Review performa", "Struktur organisasi", "Dashboard HR analytics"],
-        "demoUrl": "https://hris.catalystforge.web.id"
+        "demoUrl": "https://hris.catalystforge.co.id"
       },
       {
         "slug": "pos-demo",
@@ -446,7 +446,7 @@
         "metrics": ["Transaksi kasir real-time", "Stok multi-cabang", "Laporan penjualan otomatis"],
         "image": "/images/portfolio/pos.webp",
         "features": ["Transaksi kasir cepat", "Manajemen stok multi-cabang", "Laporan penjualan harian", "Manajemen produk & harga", "Multi-metode pembayaran", "Sync data real-time"],
-        "demoUrl": "https://pos.catalystforge.web.id"
+        "demoUrl": "https://pos.catalystforge.co.id"
       },
       {
         "slug": "ai-support-demo",
@@ -460,7 +460,7 @@
         "metrics": ["Chatbot AI terintegrasi", "Knowledge base terstruktur", "Analytics percakapan"],
         "image": "/images/portfolio/ai-support.webp",
         "features": ["AI Chatbot interaktif", "Knowledge base management", "Conversation analytics", "Multi-channel support", "Human handoff", "Dashboard monitoring"],
-        "demoUrl": "https://ai.catalystforge.web.id"
+        "demoUrl": "https://ai.catalystforge.co.id"
       },
       {
         "slug": "company-profile-demo",
@@ -474,7 +474,7 @@
         "metrics": ["Multi-page korporat", "Animasi profesional", "Responsif di semua device"],
         "image": "/images/portfolio/company.webp",
         "features": ["Multi-page structure", "Animasi scroll halus", "Mobile responsive", "SEO optimized", "Contact form", "Brand consistency"],
-        "demoUrl": "https://company.catalystforge.web.id"
+        "demoUrl": "https://company.catalystforge.co.id"
       }
     ]
   },

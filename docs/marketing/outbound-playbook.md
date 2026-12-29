@@ -39,7 +39,7 @@ Halo Pak/Bu, saya Bagas dari CatalystForge.
 Saya lihat bisnisnya sudah punya layanan yang cukup jelas. Kami bantu bikin company profile website yang rapi untuk credibility, inquiry, dan bahan follow-up sales.
 
 Contoh alurnya bisa dilihat di sini:
-https://catalystforge.web.id/company-profile?utm_source=outbound&utm_medium=whatsapp&utm_campaign=company_profile_id
+https://catalystforge.co.id/company-profile?utm_source=outbound&utm_medium=whatsapp&utm_campaign=company_profile_id
 
 Kalau sedang butuh upgrade website atau aset sales digital, saya bisa bantu mapping scope awalnya.
 ```
@@ -52,7 +52,7 @@ Halo Pak/Bu, saya Bagas dari CatalystForge.
 Kami bantu tim sales yang mulai kewalahan tracking lead di spreadsheet untuk membangun CRM custom sesuai pipeline internal.
 
 Referensi flow:
-https://catalystforge.web.id/custom-crm?utm_source=outbound&utm_medium=linkedin&utm_campaign=crm_b2b_id
+https://catalystforge.co.id/custom-crm?utm_source=outbound&utm_medium=linkedin&utm_campaign=crm_b2b_id
 
 Kalau pipeline dan follow-up sedang jadi concern, saya senang bantu review kebutuhan awalnya.
 ```
@@ -69,7 +69,7 @@ CatalystForge membantu perusahaan membangun sistem HRIS custom untuk merapikan d
 Kami biasanya mulai dari MVP 4-8 minggu agar flow utama bisa dipakai dulu, lalu modul tambahan dikembangkan bertahap.
 
 Detail layanan:
-https://catalystforge.web.id/custom-hris?utm_source=outbound&utm_medium=email&utm_campaign=hris_ops_id
+https://catalystforge.co.id/custom-hris?utm_source=outbound&utm_medium=email&utm_campaign=hris_ops_id
 
 Jika saat ini proses HR masih banyak rekap manual, kami bisa bantu mapping scope awal dan prioritas fiturnya.
 

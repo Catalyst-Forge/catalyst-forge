@@ -1,4 +1,4 @@
-# Uptime monitor for https://catalystforge.web.id.
+# Uptime monitor for https://catalystforge.co.id.
 #
 # A failing run is the alert: for scheduled runs GitHub emails the person who
 # last changed the cron line below. See "Uptime Monitor" in docs/deployment.md.
@@ -27,7 +27,7 @@ jobs:
     # Worst case (every request hangs) is about 11 minutes, under the 15 minute cadence.
     timeout-minutes: 14
     env:
-      HOST: catalystforge.web.id
+      HOST: catalystforge.co.id
       ATTEMPTS: "3" # tries per check before it counts as a failure
       RETRY_DELAY: "10" # seconds between tries; packet loss comes in bursts, so not too short
       MIN_CERT_DAYS: "14"

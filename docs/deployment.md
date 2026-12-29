@@ -8,14 +8,40 @@ live.
 
 ## Apps and Domains
 
-| Domain                            | App               | Port in dev |
-| --------------------------------- | ----------------- | ----------- |
-| `catalystforge.web.id` and `www.` | `apps/web`        | 3000        |
-| `hris.catalystforge.web.id`       | `apps/hris`       | 3001        |
-| `crm.catalystforge.web.id`        | `apps/crm`        | 3002        |
-| `pos.catalystforge.web.id`        | `apps/pos`        | 3003        |
-| `ai.catalystforge.web.id`         | `apps/ai-support` | 3004        |
-| `company.catalystforge.web.id`    | `apps/company`    | 3005        |
+| Domain                           | App               | Port in dev |
+| -------------------------------- | ----------------- | ----------- |
+| `catalystforge.co.id` and `www.` | `apps/web`        | 3000        |
+| `hris.catalystforge.co.id`       | `apps/hris`       | 3001        |
+| `crm.catalystforge.co.id`        | `apps/crm`        | 3002        |
+| `pos.catalystforge.co.id`        | `apps/pos`        | 3003        |
+| `ai.catalystforge.co.id`         | `apps/ai-support` | 3004        |
+| `company.catalystforge.co.id`    | `apps/company`    | 3005        |
+
+## Moving from catalystforge.web.id
+
+The sites used to live on `catalystforge.web.id`, with the same subdomains.
+`old-domain-redirects.cjs` redirects every page there to the same page on
+`catalystforge.co.id`. It matches on the host name, so one build serves both
+domains: `web` and `ai-support` redirect in `next.config.js`, and the static
+apps in their generated `.htaccess`.
+
+The old sites deploy from `main` too, so they start redirecting as soon as the
+move is merged. Do it in this order, or visitors land on a domain with no site:
+
+1. Add six websites on the new domain in Hostinger, with the settings below,
+   deploying from the migration branch. Copy the environment variables of `web`
+   and `ai-support` from the old sites.
+2. Check that all six answer `200` over HTTPS, and `/health` on the main one.
+3. Merge to `main`, then switch the new websites to deploy from `main`.
+4. Check that old URLs redirect, and use Change of Address in Search Console.
+
+Keep the old domain registered and its six websites deployed for as long as the
+redirects should work.
+
+Email still uses the old domain: `info@catalystforge.web.id` (forwarded by
+ImprovMX) and the `CONTACT_FROM` sender (verified in Resend). Before changing
+those addresses, set up both services for the new domain, whose default DNS
+rejects all mail (`MX 0 .` and `v=spf1 -all`).
 
 ## Building One App
 
@@ -138,15 +164,15 @@ fails the run, and that failed run is the alert.
 What it checks, each with a short timeout and 3 attempts (10 seconds apart) so
 a single network blip does not alert:
 
-- `https://catalystforge.web.id/`, `https://www.catalystforge.web.id/`,
+- `https://catalystforge.co.id/`, `https://www.catalystforge.co.id/`,
   `/about`, `/portfolio` and `/en` return `200`.
-- `http://catalystforge.web.id/` answers `301` with a `Location` on
-  `https://catalystforge.web.id/`.
-- `https://catalystforge.web.id/health` returns `200` and a body containing
+- `http://catalystforge.co.id/` answers `301` with a `Location` on
+  `https://catalystforge.co.id/`.
+- `https://catalystforge.co.id/health` returns `200` and a body containing
   `"status":"ok"`, which proves the `web` server answers requests that are not
   served from a cache.
-- The TLS certificate for `catalystforge.web.id` has more than 14 days left.
-- In a separate step, `https://{company,hris,crm,pos,ai}.catalystforge.web.id/`
+- The TLS certificate for `catalystforge.co.id` has more than 14 days left.
+- In a separate step, `https://{company,hris,crm,pos,ai}.catalystforge.co.id/`
   return `200`. Delete that step if demo downtime should not alert.
 
 Every run writes a table to the run's summary page (Actions tab, open the run).

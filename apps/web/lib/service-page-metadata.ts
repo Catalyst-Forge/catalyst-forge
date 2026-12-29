@@ -9,7 +9,7 @@ import {
   type ServiceSlug,
 } from "@/lib/service-pages";
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 
 /** Path of every language version of one service page. */
 export function getServiceLanguagePaths(

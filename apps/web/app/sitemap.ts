@@ -4,7 +4,7 @@ import { getServicePath } from "@/lib/locale-paths";
 import { getAllPortfolioProjectPaths } from "@/lib/portfolio-paths";
 import { serviceSlugs } from "@/lib/service-pages";
 
-const siteUrl = "https://catalystforge.web.id";
+const siteUrl = "https://catalystforge.co.id";
 const lastModified = new Date();
 
 // /products, /process, /testimonials and /contact only redirect to sections

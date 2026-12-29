@@ -3,7 +3,7 @@ import { DemoLeadBar } from "@repo/ui/demo-lead-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hris.catalystforge.web.id"),
+  metadataBase: new URL("https://hris.catalystforge.co.id"),
   title: {
     default: "Catalyst HRIS | People Operations Demo",
     template: "%s | Catalyst HRIS",
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     title: "Catalyst HRIS | People Operations Demo",
     description:
       "Demo HRIS profesional untuk employee data, attendance, payroll, dan performance.",
-    images: ["https://catalystforge.web.id/opengraph-image"],
-    url: "https://hris.catalystforge.web.id",
+    images: ["https://catalystforge.co.id/opengraph-image"],
+    url: "https://hris.catalystforge.co.id",
     siteName: "Catalyst HRIS",
     type: "website",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Catalyst HRIS | People Operations Demo",
     description:
       "Employee management, attendance, payroll, dan people analytics.",
-    images: ["https://catalystforge.web.id/twitter-image"],
+    images: ["https://catalystforge.co.id/twitter-image"],
   },
 };
 

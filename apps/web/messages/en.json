@@ -123,35 +123,35 @@
       {
         "name": "CRM",
         "description": "Sales pipeline, contacts, and team follow-ups in one dashboard, so no lead slips through.",
-        "href": "https://crm.catalystforge.web.id",
+        "href": "https://crm.catalystforge.co.id",
         "image": "/images/portfolio/crm.webp",
         "serviceHref": "/en/custom-crm"
       },
       {
         "name": "HRIS",
         "description": "Employee data, attendance, leave, and payroll kept in order without layers of spreadsheets.",
-        "href": "https://hris.catalystforge.web.id",
+        "href": "https://hris.catalystforge.co.id",
         "image": "/images/portfolio/hris.webp",
         "serviceHref": "/en/custom-hris"
       },
       {
         "name": "POS",
         "description": "Fast checkout with QRIS, real-time stock, and sales reports for every branch.",
-        "href": "https://pos.catalystforge.web.id",
+        "href": "https://pos.catalystforge.co.id",
         "image": "/images/portfolio/pos.webp",
         "serviceHref": "/en/custom-pos"
       },
       {
         "name": "AI Support",
         "description": "An AI chatbot that answers customers 24/7 from your business knowledge base and hands off to your team when needed.",
-        "href": "https://ai.catalystforge.web.id",
+        "href": "https://ai.catalystforge.co.id",
         "image": "/images/portfolio/ai-support.webp",
         "serviceHref": "/en/ai-support"
       },
       {
         "name": "Company Profile",
         "description": "A company website that loads fast, looks right on phones, and is easy to find on Google, so prospects trust you.",
-        "href": "https://company.catalystforge.web.id",
+        "href": "https://company.catalystforge.co.id",
         "image": "/images/portfolio/company.webp",
         "serviceHref": "/en/company-profile"
       }
@@ -418,7 +418,7 @@
         "metrics": ["End-to-end pipeline management", "Real-time dashboard reporting", "Role-based access control"],
         "image": "/images/portfolio/crm.webp",
         "features": ["Sales pipeline dashboard", "Account & contact management", "Task & follow-up tracking", "Real-time reporting & analytics", "Role-based access control", "Data export"],
-        "demoUrl": "https://crm.catalystforge.web.id"
+        "demoUrl": "https://crm.catalystforge.co.id"
       },
       {
         "slug": "hris-demo",
@@ -432,7 +432,7 @@
         "metrics": ["Centralized employee data", "Integrated attendance & payroll", "Performance dashboard"],
         "image": "/images/portfolio/hris.webp",
         "features": ["Centralized employee data", "Attendance tracking", "Payroll management", "Performance review", "Organization & departments", "HR analytics dashboard"],
-        "demoUrl": "https://hris.catalystforge.web.id"
+        "demoUrl": "https://hris.catalystforge.co.id"
       },
       {
         "slug": "pos-demo",
@@ -446,7 +446,7 @@
         "metrics": ["Real-time cashier transactions", "Multi-branch inventory", "Automated sales reports"],
         "image": "/images/portfolio/pos.webp",
         "features": ["Fast checkout transactions", "Multi-branch inventory", "Daily sales reports", "Product & price management", "Multiple payment methods", "Real-time data sync"],
-        "demoUrl": "https://pos.catalystforge.web.id"
+        "demoUrl": "https://pos.catalystforge.co.id"
       },
       {
         "slug": "ai-support-demo",
@@ -460,7 +460,7 @@
         "metrics": ["Integrated AI chatbot", "Structured knowledge base", "Conversation analytics"],
         "image": "/images/portfolio/ai-support.webp",
         "features": ["Interactive AI chatbot", "Knowledge base management", "Conversation analytics", "Multi-channel support", "Human handoff", "Monitoring dashboard"],
-        "demoUrl": "https://ai.catalystforge.web.id"
+        "demoUrl": "https://ai.catalystforge.co.id"
       },
       {
         "slug": "company-profile-demo",
@@ -474,7 +474,7 @@
         "metrics": ["Multi-page corporate site", "Professional animations", "Mobile responsive"],
         "image": "/images/portfolio/company.webp",
         "features": ["Multi-page structure", "Smooth scroll animations", "Mobile responsive", "SEO optimized", "Contact form", "Brand consistency"],
-        "demoUrl": "https://company.catalystforge.web.id"
+        "demoUrl": "https://company.catalystforge.co.id"
       }
     ]
   },
