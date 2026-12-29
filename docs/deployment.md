@@ -34,6 +34,27 @@ through the Resend records in the DNS of `catalystforge.co.id`
 `info@catalystforge.web.id`, forwarded by ImprovMX. Before changing it, set up
 ImprovMX for the new domain.
 
+## Deploying
+
+Merging to `main` deploys. The `deploy` job in `.github/workflows/ci.yml` runs
+after the checks pass, and `scripts/deploy-sites.sh` then goes through the sites
+one at a time:
+
+1. It compares `main` with the site's own branch, `deploy/<app>`, and skips the
+   site when its build did not change.
+2. It pushes `main` to `deploy/<app>`. Hostinger watches that branch and builds.
+3. It waits until the site serves the new build before it starts the next one.
+   After 8 minutes without a new build it stops, and the job fails.
+
+The sites are not built at the same time because they share one hosting account
+(see below). So on Hostinger, connect a website to `deploy/<app>` and never to
+`main`, and do not push to the `deploy/*` branches by hand.
+
+After a failed deploy, read the build log in hPanel and fix the cause. The next
+merge deploys every site that is still behind. To try again without a new
+commit, use the redeploy button in hPanel for the failed site, then start the
+`CI` workflow by hand for the others.
+
 ## Building One App
 
 The apps share workspace packages (`@repo/ui`, `@repo/config`, `@repo/api`),
@@ -71,6 +92,7 @@ On Hostinger, add each as its own website from Git, with these settings:
 
 | Setting          | Value                                          |
 | ---------------- | ---------------------------------------------- |
+| Branch           | `deploy/hris`                                  |
 | Framework preset | Other                                          |
 | Node version     | 22.x                                           |
 | Root directory   | `./`                                           |
@@ -84,10 +106,11 @@ avoid redirect loops behind the host's proxy.
 
 ## Hostinger Node.js App Settings
 
-For an app built by Hostinger from `main` (shown for `web`; swap the app name):
+For an app built by Hostinger (shown for `web`; swap the app name):
 
 | Setting          | Value                                             |
 | ---------------- | ------------------------------------------------- |
+| Branch           | `deploy/web`                                      |
 | Framework preset | Other                                             |
 | Runtime          | Node.js                                           |
 | Node version     | 22.x                                              |

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -34,3 +35,35 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # See "Deploying" in docs/deployment.md.
+  deploy:
+    name: Deploy changed sites
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # to push the deploy/* branches
+    # One deploy at a time; never stop one halfway.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # compares with the deploy/* branches
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Turbo
+        run: npm ci --ignore-scripts
+
+      - name: Deploy one site at a time
+        run: scripts/deploy-sites.sh

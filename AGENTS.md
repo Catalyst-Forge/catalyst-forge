@@ -113,6 +113,8 @@ Run from the repo root unless a task explicitly requires another directory.
   `.env.example`; list new env values there, in `turbo.json` `globalEnv`, and
   in `docs/deployment.md`.
 - Do not commit `.env` files or secrets.
+- Merging to `main` deploys the changed apps, one at a time, through the
+  `deploy/<app>` branches. Do not push to those branches by hand.
 - `docs/deployment.md` documents domains, builds and environment variables;
   each app is deployed as its own Node.js app.
 
